@@ -1,7 +1,12 @@
 # Dependencies
 node_modules/
 
-# Render output (nặng): đưa bản final lên GitHub Releases
+# Phim thật chỉ giữ ở local, GitHub chỉ giữ Core Framework
+films/*
+!films/.gitkeep
+!films/README.md
+
+# Render output (nặng)
 films/*/out/
 **/remotion/out/
 *.mp4

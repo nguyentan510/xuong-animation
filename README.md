@@ -9,7 +9,6 @@
 ![Stack](https://img.shields.io/badge/stack-Remotion%20·%20TypeScript%20·%20Python-blue)
 ![Toolkit](https://img.shields.io/badge/toolkit-v2.1.0-green)
 ![Domains](https://img.shields.io/badge/domain%20packs-4-orange)
-![Films](https://img.shields.io/badge/films-2%20đã%20duyệt%20G6-purple)
 
 </div>
 
@@ -50,7 +49,7 @@ Khung lõi (core framework) dạy agent **ý nghĩa và nhiệm vụ của từn
 | [`templates/`](templates) | Khuôn phim mới (`templates/film`) và series bible |
 | [`series/`](series) | Series bible, xem [`core/09_series.md`](core/09_series.md) |
 | [`examples/`](examples) | Minh hoạ kỹ thuật, không phải quy ước |
-| [`films/`](films) | Phim thật: `van-hoa-ca-phe-sai-gon`, `vi-sao-banh-xop-hay-dac` |
+| [`films/`](films) | Phim thật, **chỉ giữ ở local**, không đưa lên GitHub |
 
 ## Nguyên tắc
 
@@ -104,7 +103,7 @@ Copy khuôn trong [`domains/README.md`](domains/README.md) vào `domains/<slug>/
 | Slug phim | `films/<chu-de-khong-dau>/` |
 | Golden frame | tên composition kebab-case + `-f<frame>` |
 | Nội dung | tiếng Việt có dấu |
-| Render final | không commit (xem `.gitignore`), đưa lên GitHub Releases |
+| Phim và render | `films/` chỉ ở local, không commit (xem `.gitignore`) |
 
 ## Tài liệu chính
 
