@@ -17,7 +17,7 @@ Bổ trợ: `series/` (series bible: phần giữ và phần đổi qua các t�
 
 Nội dung mỗi phim = **input** (brief, domain pack) + **sáng tạo của agent** (suy luận qua Codex). Core chỉ quy định cách làm việc và bàn giao, không quy định phim trông thế nào.
 
-## 7 vai (roles)
+## 10 vai (roles)
 
 | # | Role ID | Tên | Trách nhiệm chính | Gate do vai này trình |
 | --- | --- | --- | --- | --- |
@@ -28,8 +28,11 @@ Nội dung mỗi phim = **input** (brief, domain pack) + **sáng tạo của age
 | 5 | `scene-motion` | Scene & Motion | Ghi `layers` + `why` cho mỗi shot, `scenes.json`, `scenes/*.tsx`, preview | G5 Opening scene |
 | 6 | `sound-post` | Sound & Post | Nhạc theo timeline, SFX, mix, final render, loudness | — |
 | 7 | `qa` | QA (independent) | Soát độc lập, chấm rubric từng lớp theo intent, ghi `qa-report.json`, không tự sửa | Điều kiện trước G5 và G6 |
+| 8 | `story-editor` | Story Editor | Table read, chấm rubric nội dung trên kịch bản, gửi change request (không tự sửa script) | Điều kiện trước G2 |
+| 9 | `editor` | Editor | Chỉnh nhịp, gaps, tail, transition, thứ tự trong `scenes.json` (không sửa nội dung shot) | G2.5 Animatic |
+| 10 | `asset-librarian` | Asset Librarian | Quản thư viện asset dùng chung và sổ bản quyền (`library-assets/index.json`, `rights.json`) | Điều kiện trước G3 |
 
-Người đặt hàng (`user`) là approver duy nhất của 6 gate.
+Người đặt hàng (`user`) là approver duy nhất của các gate (8 gate ở workflow 2, xem `02_workflow.md`).
 
 ## Luồng dữ liệu
 

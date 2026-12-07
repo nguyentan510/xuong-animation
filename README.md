@@ -29,7 +29,7 @@ Khung lõi (core framework) dạy agent **ý nghĩa và nhiệm vụ của từn
 ├──────────────────────────────────────────────┤
 │  Layer Codex    12 lớp: cách nghĩ, không đáp án │
 ├──────────────────────────────────────────────┤
-│  Core           workflow 6 gate, agent, schema, QA │
+│  Core           workflow 8 gate, 10 vai, schema, QA │
 ├──────────────────────────────────────────────┤
 │  Toolkit        Remotion template + công cụ  │
 └──────────────────────────────────────────────┘
@@ -37,7 +37,7 @@ Khung lõi (core framework) dạy agent **ý nghĩa và nhiệm vụ của từn
 
 | Tầng | Thư mục | Nội dung |
 | --- | --- | --- |
-| **Core** | [`core/`](core) | Kiến trúc, workflow 6 gate, thuật ngữ, roadmap, checklist kỹ thuật, rubric QA, spec các vai ([`core/agents/`](core/agents)), JSON Schema ([`core/schemas/`](core/schemas)), scorecard |
+| **Core** | [`core/`](core) | Kiến trúc, workflow 8 gate, thuật ngữ, roadmap, checklist kỹ thuật, rubric QA, spec các vai ([`core/agents/`](core/agents)), JSON Schema ([`core/schemas/`](core/schemas)), scorecard |
 | **Layer Codex** | [`codex/`](codex) | 12 trang lớp: intent, narrative, information, space, light, surface, atmosphere, motion-camera, typography, sound, rhythm, character. Đọc [`codex/00_how-to-use.md`](codex/00_how-to-use.md) trước |
 | **Domain packs** | [`domains/`](domains) | `food`, `personal-finance`, `infrastructure-geography`, `culture-heritage`. Tạo gói mới từ [`domains/README.md`](domains/README.md) |
 | **Toolkit** | [`toolkit/`](toolkit) | [`remotion-template/`](toolkit/remotion-template) (kit hình bám lời, `stage`, `library`, `character`, công cụ giọng/nhạc/soát lỗi), kho năng lực R1–R11, golden frame, [`tech-stack.md`](toolkit/tech-stack.md) |
@@ -111,7 +111,7 @@ Copy khuôn trong [`domains/README.md`](domains/README.md) vào `domains/<slug>/
 | Đọc | Để |
 | --- | --- |
 | [`core/01_architecture.md`](core/01_architecture.md) | Hiểu kiến trúc |
-| [`core/02_workflow.md`](core/02_workflow.md) | Quy trình 6 gate |
+| [`core/02_workflow.md`](core/02_workflow.md) | Quy trình 8 gate |
 | [`core/07_qa-rubric.md`](core/07_qa-rubric.md) | Cách QA chấm điểm |
 | [`core/10_capability-and-cues.md`](core/10_capability-and-cues.md) | Kho năng lực và cue sheet |
 | [`core/11_3d-asset-pipeline.md`](core/11_3d-asset-pipeline.md) | Quy trình asset 3D |
