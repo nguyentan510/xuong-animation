@@ -373,7 +373,7 @@ def merge(issues, every):
 
 
 # ---------------------------------------------------------------- chế độ source
-RANGES_FALLBACK = "U+0000-00FF,U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+2000-206F,U+20AB,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+2248,U+2260,U+2713,U+2714,U+2717,U+2718"
+RANGES_FALLBACK = "U+0000-00FF,U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+2000-206F,U+20AB,U+20AC,U+2122"
 
 
 def parse_ranges(text):
@@ -462,7 +462,8 @@ def check_source(film):
         for ch in sorted(set(txt_vis)):
             if ord(ch) > 127 and not in_spans(ch, spans) and (rel, ch) not in seen:
                 seen.add((rel, ch))
-                res.append(issue("F1", "major", "layout", f"{rel}: ký tự '{ch}' (U+{ord(ch):04X}) không thuộc bảng unicode-range của font: sẽ đổi sang font dự phòng", owner="art-director"))
+                sym = not unicodedata.category(ch).startswith("L")  # ký hiệu: font dự phòng, thường chấp nhận được; chữ cái: lỗi thật
+                res.append(issue("F1", "minor" if sym else "major", "layout", f"{rel}: ký tự '{ch}' (U+{ord(ch):04X}) không thuộc bảng unicode-range của font: sẽ đổi sang font dự phòng" + (" (ký hiệu: nên vẽ bằng SVG nếu quan trọng)" if sym else ""), owner="art-director"))
     return res
 
 

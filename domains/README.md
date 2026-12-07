@@ -11,6 +11,7 @@ Brief chọn gói bằng `"domain": "<slug>"`. Không có gói phù hợp thì �
 | `food` | Ẩm thực, nguyên liệu, nấu nướng | Bản đầu, rút từ phim bơ |
 | `personal-finance` | Tài chính cá nhân | Bản đầu, chưa có phim thật |
 | `infrastructure-geography` | Hạ tầng, công trình, địa lý | Bản đầu, rút từ phân tích phim tham khảo |
+| `trade-law-food` | Thương mại, luật nhãn, thuế, kiểm tra thực phẩm | Bản đầu, tạo cho phim cá tra (chờ duyệt G1) |
 | `culture-heritage` | Văn hoá đời sống, lịch sử thói quen, nơi chốn | Bản đầu, tạo cho phim cà phê Sài Gòn (chờ duyệt G1) |
 
 ## Khuôn một gói (`domains/<slug>/README.md`)
