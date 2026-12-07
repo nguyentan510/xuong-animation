@@ -41,6 +41,7 @@ Codex dạy agent **ý nghĩa và nhiệm vụ của từng lớp** trong một 
 | 10 | `sound` | Sound | Giọng, nhạc, tiếng động | Luôn |
 | 11 | `rhythm` | Rhythm | Nhịp cắt, nghỉ, thời gian để hiểu | Luôn |
 | 12 | `character` | Character | Người hoặc linh vật mang cảm xúc | Chỉ khi brief yêu cầu |
+| 13 | `layout-ux` | Layout & UX | Hàng rào bố cục: safe area, lề, thẻ, cỡ chữ, font, tương phản, 9:16 và 16:9 | Luôn (xuyên suốt, soát bằng `tools/check_layout.py`) |
 
 ## Ghi vào shots.json
 

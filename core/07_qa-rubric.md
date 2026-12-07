@@ -43,6 +43,14 @@ Chấm toàn phim hoặc từng chương, thang 0–3 như trên, ghi vào `qa-r
 
 Ngưỡng `pass`: không tiêu chí nào dưới 2 trước khi qua G2; trung bình ≥ 2,0 ở G6. Điểm dưới 2 ghi issue `major` cho `research-script` (script) hoặc vai sở hữu phần đó.
 
+## Bố cục (không chấm điểm 0–3, chấm đạt/không đạt)
+
+Quy chuẩn `codex/13_layout-ux.md` là hàng rào, không phải lớp chấm điểm. Mỗi vi phạm ghi thành issue `category: "layout"` kèm mã quy tắc (L1–L6, T1–T7, F1–F5, C1–C4, A1–A4, M1–M2):
+- `blocker`: chữ bị cắt khỏi khung (L1 cắt), dấu tiếng Việt vỡ do thiếu glyph.
+- `major`: chữ ngoài safe area, thẻ sát viền hoặc dính nhau, chữ đè chữ hoặc đè chủ thể, chữ tràn thẻ, chữ dưới sàn cỡ, tương phản dưới ngưỡng, `line-height` làm cụt dấu. Owner: `scene-motion` (bố cục, cỡ), `art-director` (font, màu), `editor` (thời gian đứng).
+- `minor`: vi phạm chỉ ở đỉnh vào/ra dưới 3 frame, đệm hơi hẹp, nhãn phụ dưới 30 px.
+Một lỗi `major` bố cục lặp ở ≥ 3 shot gộp thành một issue ghi danh sách shot. Lớp `space` hoặc `typography` có issue `major` bố cục thì không được chấm ≥ 2 cho shot đó.
+
 ## Chống máy móc khi chấm
 
 - Không trừ điểm vì "ít lớp". Một shot hai lớp làm tốt hơn một shot tám lớp trang trí.

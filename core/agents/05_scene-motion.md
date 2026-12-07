@@ -18,7 +18,7 @@
 3. Đặt hình, chữ, SFX theo `scenePlan(id).at[lineId]` và `.end[lineId]`; không ghi frame tuyệt đối cho lời.
 4. Chuyển động là hàm của frame; dùng `random(seed)`, không CSS animation, không `Math.random()`.
 5. `tail` ≥ `transition.dur` của cảnh sau. Kiểu chuyển cảnh chọn theo nhịp kể (`codex/11_rhythm.md`), không theo bảng cố định.
-6. Chữ đọc được, đứng đủ lâu, trong safe area, không chồng nhau (`core/06_qa-checklist.md`).
+6. Chữ đọc được, đứng đủ lâu, trong safe area, không chồng nhau (`core/06_qa-checklist.md`; con số và mã quy tắc ở `codex/13_layout-ux.md`). Trước khi trình mỗi cảnh, xem khung dừng ở đỉnh vào/ra và chạy `tools/check_layout.py frames` trên preview; đặt toạ độ theo token `SAFE`/`VIDEO`, không số cứng.
 7. Chỉ dùng asset trong `assets.json`; cần asset mới thì change request cho `art-director`.
 8. Toolkit `src/stage`, `src/library`, `src/character` là tuỳ chọn. Code mới hay hơn cho intent thì viết code mới; dụng cụ dùng lại nhiều lần thì đề xuất đưa vào toolkit.
 8a. Pattern trong mục Patterns của Codex (cú máy liền mạch, phụ đề karaoke, dòng nguồn, ảnh thật…) là lựa chọn: dùng khi hợp intent, ghi vào `why`.

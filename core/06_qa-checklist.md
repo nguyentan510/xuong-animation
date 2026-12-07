@@ -17,9 +17,21 @@ Chạy `bash tools/contact_sheet.sh` (trong thư mục remotion của phim) rồ
 - [ ] Chữ đọc được trên điện thoại ở cỡ màn hình thật; đủ dấu tiếng Việt
 - [ ] Chữ đứng đủ lâu để đọc hết
 - [ ] Không có hai khối chữ chồng nhau (kể cả lúc chuyển động)
-- [ ] Chữ và chủ thể quan trọng nằm trong safe area của nền tảng
+- [ ] Chủ thể quan trọng nằm trong safe area của nền tảng (chữ: xem mục Bố cục)
 - [ ] Số đếm không hiện giá trị vô nghĩa lúc bắt đầu
 - [ ] Phụ đề karaoke (nếu có): khớp lời từng từ (lệch < 0,2 s), chữ đúng chính tả theo `script.json`, từ khoá tô đúng, không đè chủ thể
+
+## Bố cục (chi tiết và con số: `codex/13_layout-ux.md`)
+- [ ] `python3 tools/check_layout.py source films/<slug>` và `frames out/<final>.mp4 --aspect <tỉ lệ>` không còn `blocker`/`major`
+- [ ] L1: chữ nằm trong safe area của hồ sơ khung (9:16: trên 250, dưới 400, bên 80), kể cả đỉnh chuyển động
+- [ ] L2: không thẻ nào cách mép khung trong khoảng 0 đến lề tối thiểu (48 px); thẻ tràn viền là cố ý và có ghi `why`
+- [ ] L3: hai thẻ cách nhau ≥ 24 px hoặc chồng rõ ràng có thứ tự lớp
+- [ ] L4: chữ không chạm hoặc tràn mép thẻ; đệm ngang ≥ 0,4 × cỡ chữ
+- [ ] T1–T3: không chữ đè chữ, không chữ đè chủ thể (hình, cá, số) khi không có tấm đệm; xem từng khung dừng, cả lúc vào/ra
+- [ ] T5: cỡ chữ ≥ 84 (chữ khoá), 36 (thân), 30 (nhãn phụ), không dưới 28
+- [ ] F1–F3: một họ font, đủ dấu tiếng Việt, chuỗi NFC, `line-height` đủ chỗ cho dấu (thân ≥ 1,3; chữ khoá ≥ 1,15; chữ HOA có dấu ≥ 1,2)
+- [ ] C1: tương phản chữ/nền ≥ 4,5:1 (≥ 3:1 cho chữ ≥ 84 px), đo trên khung đã render
+- [ ] A1: bản 9:16 và 16:9 là hai bố cục riêng, mỗi bản chạy `check_layout.py` riêng
 
 ## Hình và chuyển động
 - [ ] Vật chuyển động đúng chức năng thật

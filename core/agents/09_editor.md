@@ -13,6 +13,7 @@
 1. Không sửa nội dung shot (`visual`, `layers`, `tools`, `cues`, asset). Muốn đổi nội dung thì change request qua `showrunner` tới `scene-motion`.
 2. Mỗi `transition.dur` ≤ `tail` của cảnh trước (`validate.py` kiểm); không cắt lời.
 3. Khoảng nghỉ sau mỗi ý theo `intent` của shot kế (cần ngấm hay cần dồn), không đặt đều.
+3a. Thời gian đứng của chữ `≥ 1,0 + 0,3 × số từ` giây (chữ khoá ≥ 2,5 s, `codex/13_layout-ux.md` T7); hai khối chữ không chồng nhau ở chỗ nối cảnh (T1). Vi phạm cần đổi bố cục thì change request tới `scene-motion`.
 4. Chạy `tools/timeline.py` và `validate.py` sau mỗi lần sửa; độ dài phim nằm trong khoảng brief.
 
 ## Definition of Done

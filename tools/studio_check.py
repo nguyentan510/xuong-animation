@@ -7,7 +7,7 @@ Cách dùng:  python3 tools/studio_check.py films/<slug> [--write] [--into-repor
 - --into-report N  ghi phần `checks` vào qa/qa-report-N.json (qa vẫn tự chấm rubric và issues)
 - --skip-node      bỏ tsc/eslint (môi trường chưa có node_modules)
 Mỗi bước trả pass / fail / skip (kèm lý do). Thoát mã 1 nếu có fail.
-Chưa đo tự động: tương phản chữ (ghi trong core/06_qa-checklist.md để qa kiểm tay).
+Bố cục: check_layout.py (source + frames). Chồng chữ lên chữ / đè chủ thể chưa đo từ pixel: qa kiểm tay (T1–T3).
 """
 import argparse, json, re, subprocess, sys, wave
 from datetime import datetime, timezone
@@ -113,6 +113,20 @@ def main():
         step("frame_integrity", "pass" if code == 0 else "fail", out.strip().splitlines()[0] if out.strip() else "")
     else:
         step("frame_integrity", "skip", "chưa có out/*-final.mp4")
+
+    # bố cục (codex/13_layout-ux.md): soát nguồn + đo pixel trên bản final
+    code, out = run([sys.executable, str(TOOLS / "check_layout.py"), "source", str(film)], timeout=300)
+    step("layout_source", "pass" if code == 0 else "fail", out.strip().splitlines()[0] if out.strip() else "")
+    if finals:
+        aspect = "9:16"
+        try:
+            aspect = jload(film / "brief.json").get("aspect", "9:16")
+        except Exception:
+            pass
+        code, out = run([sys.executable, str(TOOLS / "check_layout.py"), "frames", str(finals[0]), "--aspect", aspect], timeout=900)
+        step("layout_frames", "pass" if code == 0 else "fail", out.strip().splitlines()[0] if out.strip() else "")
+    else:
+        step("layout_frames", "skip", "chưa có out/*-final.mp4")
 
     # karaoke drift
     drift = None

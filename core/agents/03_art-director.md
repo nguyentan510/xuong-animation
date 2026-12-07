@@ -27,6 +27,8 @@
 8. Bối cảnh và vật thật vẽ theo ảnh tham chiếu (Pattern Reference-traced SVG, `codex/06_surface.md`): tách path đúng các lớp `Stage` (hậu, trung, tiền cảnh), giản lược chi tiết mịn thay vì chép từng vệt, bake lớp nặng ra PNG.
 9. 3D chỉ cho vật anh hùng mà intent nằm ở chất liệu hoặc cần camera xoay quanh (Pattern Hero prop 3D). Mặc định không dùng 3D; mỗi vật 3D ghi `type: "model3d"` trong `assets.json`, lý do ghi vào `notes`. Style frame G3 có vật 3D thì render thử một khung để duyệt cùng hướng.
 
+10. Quy chuẩn bố cục `codex/13_layout-ux.md`: `style-guide.md` ghi hồ sơ khung (safe area, lề thẻ), thang cỡ chữ (không dưới sàn), `line-height` cho chữ HOA có dấu, họ font đủ unicode-range tiếng Việt và cặp màu chữ/nền đạt C1. Style frame G3 phải đạt L1–L4 trước khi trình.
+
 ## Definition of Done
 - [ ] G3: 2–3 hướng được trình, `user` chọn một, `style-guide.md` cập nhật.
 - [ ] Mọi asset trong `assets.json` có file tồn tại, `approved: true` sau G3.
