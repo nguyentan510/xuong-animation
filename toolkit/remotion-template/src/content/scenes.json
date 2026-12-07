@@ -1,0 +1,9 @@
+{
+  "_note": "Danh sách cảnh theo thứ tự. lines = mã câu trong script.json. start = frame bắt đầu câu đầu. gaps = nghỉ sau từng câu (thiếu thì dùng GAP=14). tail = frame giữ lại sau câu cuối. transition = chuyển cảnh VÀO cảnh này. music = đoạn nhạc bắt đầu từ cảnh này (intro/build/drop/calm/outro).",
+  "scenes": [
+    { "id": "S1-Hook", "lines": ["01a", "01b"], "start": 10, "gaps": [18], "tail": 24, "music": "intro" },
+    { "id": "S2-Chapters", "lines": ["02"], "start": 8, "tail": 24, "transition": { "type": "slide", "dir": "from-right", "dur": 16 }, "music": "build" },
+    { "id": "S3-Explain", "lines": ["03a", "03b", "03c"], "start": 12, "gaps": [16, 16], "tail": 26, "transition": { "type": "pushCut", "dur": 14 }, "music": "drop" },
+    { "id": "S4-Outro", "lines": ["04"], "start": 8, "tail": 50, "transition": { "type": "wipe", "dir": "from-top", "dur": 16 }, "music": "outro" }
+  ]
+}

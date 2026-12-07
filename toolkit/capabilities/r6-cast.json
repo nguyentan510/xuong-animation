@@ -1,0 +1,92 @@
+{
+  "group": "R6",
+  "title": "Cast",
+  "capability": "Nhân vật, linh vật, bàn tay, prop có trạng thái",
+  "tools": [
+    {
+      "name": "Character",
+      "path": "src/character",
+      "does": "Rig nhân vật: IK tay, tư thế nội suy theo khoá, chớp mắt, biểu cảm",
+      "fits": "Phim có characters: true",
+      "avoid": "Phim không có nhân vật",
+      "layers": [
+        "character"
+      ],
+      "cost": "vừa",
+      "demo": "ExampleCafe",
+      "combos": [
+        "poseAt",
+        "blinkOpen",
+        "MAI"
+      ],
+      "group": "R6"
+    },
+    {
+      "name": "Mascot",
+      "path": "src/character",
+      "does": "Linh vật dùng lại qua nhiều phim, nhận state/pose",
+      "fits": "Series cần linh vật nhận diện",
+      "avoid": null,
+      "layers": [
+        "character"
+      ],
+      "cost": "thấp",
+      "demo": "ExamplePatterns",
+      "combos": [
+        "Character"
+      ],
+      "group": "R6"
+    },
+    {
+      "name": "CafeHand",
+      "group": "R6",
+      "path": "src/library-assets",
+      "does": "Bàn tay + cẳng tay nhìn nghiêng theo Asset Contract (state grip/open, progress đưa tay vào)",
+      "fits": "Cảnh pha, rót, cầm vật không cần mặt người",
+      "avoid": "Cần chân dung hoặc gương mặt người thật (chỉ vẽ dáng xa/bóng lưng)",
+      "layers": [
+        "character"
+      ],
+      "cost": "thấp",
+      "demo": "ToolboxDemo",
+      "combos": [
+        "ContactShadow",
+        "LightSetup"
+      ]
+    },
+    {
+      "name": "SeatedGuest",
+      "group": "R6",
+      "path": "src/library-assets",
+      "does": "Bóng lưng khách ngồi ghế thấp (state sit/lean-in)",
+      "fits": "Bối cảnh quán, người xem nhập vai",
+      "avoid": "Cần chân dung hoặc gương mặt người thật (chỉ vẽ dáng xa/bóng lưng)",
+      "layers": [
+        "character"
+      ],
+      "cost": "thấp",
+      "demo": "ToolboxDemo",
+      "combos": [
+        "Grade"
+      ]
+    },
+    {
+      "name": "StreetVendor",
+      "group": "R6",
+      "path": "src/library-assets",
+      "does": "Người bán hàng rong dáng xa, nón lá, gánh, bếp (state crouch/tend-stove)",
+      "fits": "Bối cảnh lịch sử, văn hoá, dáng xa tôn trọng",
+      "avoid": "Cần chân dung hoặc gương mặt người thật (chỉ vẽ dáng xa/bóng lưng)",
+      "layers": [
+        "character",
+        "space"
+      ],
+      "cost": "thấp",
+      "demo": "ToolboxDemo",
+      "combos": [
+        "Steam",
+        "Lantern"
+      ]
+    }
+  ]
+}

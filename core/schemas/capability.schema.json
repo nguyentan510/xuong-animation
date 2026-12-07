@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xuong-animation.local/schemas/capability.schema.json",
+  "title": "Capability card",
+  "description": "Thẻ năng lực của một công cụ trong toolkit. Nguồn: toolkit/capabilities/R*.json; gom bởi tools/build_capabilities.py.",
+  "type": "object",
+  "required": [
+    "name",
+    "group",
+    "path",
+    "does",
+    "fits",
+    "layers",
+    "cost",
+    "demo",
+    "combos"
+  ],
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "group": {
+      "type": "string",
+      "pattern": "^R[0-9]+$"
+    },
+    "path": {
+      "type": "string"
+    },
+    "does": {
+      "type": "string"
+    },
+    "fits": {
+      "type": "string"
+    },
+    "avoid": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cost": {
+      "type": "string"
+    },
+    "demo": {
+      "type": "string"
+    },
+    "combos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

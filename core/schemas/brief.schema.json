@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xuong-animation.local/schemas/brief.schema.json",
+  "title": "Brief",
+  "description": "Đề bài phim. Owner: showrunner. Gate G1.",
+  "type": "object",
+  "required": [
+    "film",
+    "version",
+    "question",
+    "audience",
+    "outcome",
+    "platform",
+    "aspect",
+    "duration_s",
+    "voice",
+    "subtitles",
+    "characters",
+    "constraints",
+    "approver"
+  ],
+  "properties": {
+    "film": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Film slug, kebab-case"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "question": {
+      "type": "string",
+      "minLength": 5,
+      "description": "Một câu hỏi duy nhất phim trả lời"
+    },
+    "audience": {
+      "type": "string",
+      "description": "Người xem là ai, đang biết gì"
+    },
+    "outcome": {
+      "type": "string",
+      "description": "Sau khi xem, người xem làm được gì"
+    },
+    "platform": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "aspect": {
+      "type": "string",
+      "pattern": "^[0-9]+:[0-9]+$"
+    },
+    "duration_s": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 5
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "[min, max] giây"
+    },
+    "voice": {
+      "type": "object",
+      "required": [
+        "engine",
+        "name"
+      ],
+      "properties": {
+        "engine": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "seed": {
+          "type": "integer"
+        }
+      }
+    },
+    "subtitles": {
+      "type": "boolean",
+      "description": "Phụ đề karaoke từng từ (codex/09_typography.md → Patterns). true thì cần src/content/words.json (tools/word_timings.py)"
+    },
+    "characters": {
+      "type": "boolean",
+      "description": "true nếu đặt hàng muốn có nhân vật (codex/12_character.md); mặc định false"
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "approver": {
+      "type": "string"
+    },
+    "deadline": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "look": {
+      "type": "object",
+      "description": "Định hướng hình ảnh tự do do người đặt hàng gợi ý; agent đề xuất 2–3 hướng ở G3",
+      "additionalProperties": true
+    },
+    "domain": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Gói lĩnh vực trong domains/<domain>/ (tuỳ chọn)"
+    },
+    "pace": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 1.5,
+      "maximum": 6,
+      "description": "Tốc độ đọc đích, âm tiết/giây (codex/11_rhythm.md). Vd. 2,8 vừa, 3,5 nhanh. validate.py báo tốc độ thực tế"
+    },
+    "series": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Format series (core/09_series.md). Thành phần signature giữ qua các tập; phần còn lại phải đổi",
+      "required": [
+        "slug",
+        "episode"
+      ],
+      "properties": {
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "series/<slug>/bible.md"
+        },
+        "episode": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "next": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Chủ đề tập sau đã chốt (cho teaser); null nếu chưa chốt"
+        }
+      },
+      "additionalProperties": false
+    },
+    "depth": {
+      "type": "object",
+      "description": "Chiều sâu nội dung của brief (core/02_workflow.md → Brief đủ sâu). Bắt buộc với workflow 2. Là kế hoạch điều tra, chưa phải dữ kiện: mọi con số chỉ vào script khi có nguồn.",
+      "required": [
+        "promise",
+        "beats",
+        "misconceptions",
+        "scope_out",
+        "evidence_plan",
+        "success_criteria"
+      ],
+      "properties": {
+        "promise": {
+          "type": "string",
+          "description": "Một câu: sau phim người xem biết gì mà trước đó chưa biết"
+        },
+        "beats": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "title",
+              "question",
+              "needs"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "question": {
+                "type": "string",
+                "description": "Câu hỏi người xem đang nghĩ ở nhịp này"
+              },
+              "needs": {
+                "type": "string",
+                "description": "Loại ví dụ, con số hoặc chi tiết cụ thể nhịp này phải có (không điền số chưa có nguồn)"
+              },
+              "viewer_check": {
+                "type": "string",
+                "description": "Dấu hiệu người xem kiểm tra được ở bếp/đời thật (nếu có)"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "misconceptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "description": "Niềm tin sai phổ biến phim sẽ lật; mỗi mục cần nguồn ở G2"
+        },
+        "scope_out": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "description": "Điều phim cố ý không nói, kèm lý do"
+        },
+        "evidence_plan": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "description": "Loại nguồn sẽ dùng cho từng cụm dữ kiện (giáo trình, bài khoa học, tiêu chuẩn…)"
+        },
+        "success_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "description": "Cách biết phim đạt: đo được hoặc kiểm tra được ở QA/G6"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

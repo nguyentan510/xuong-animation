@@ -1,0 +1,139 @@
+{
+  "group": "R8",
+  "title": "Type & Info",
+  "capability": "Phụ đề, chữ nhấn, nguồn, sơ đồ, số liệu",
+  "tools": [
+    {
+      "name": "KaraokeCaptions",
+      "path": "src/kit",
+      "does": "Phụ đề karaoke theo từng từ từ words.json",
+      "fits": "Mọi phim có subtitles: true",
+      "avoid": null,
+      "layers": [
+        "typography",
+        "information"
+      ],
+      "cost": "thấp",
+      "demo": "ExamplePatterns",
+      "combos": [
+        "groupWords",
+        "word_timings.py"
+      ],
+      "group": "R8"
+    },
+    {
+      "name": "HookTitle",
+      "path": "src/kit",
+      "does": "Tiêu đề câu hỏi mở phim, phần lead tô màu riêng, đọc được trong ~2 giây",
+      "fits": "3 giây đầu",
+      "avoid": null,
+      "layers": [
+        "typography",
+        "narrative"
+      ],
+      "cost": "thấp",
+      "demo": "ExamplePatterns",
+      "combos": [
+        "KineticText"
+      ],
+      "group": "R8"
+    },
+    {
+      "name": "SourceLine",
+      "path": "src/kit",
+      "does": "Dòng nguồn hiện trên màn hình",
+      "fits": "Shot có sources",
+      "avoid": null,
+      "layers": [
+        "information"
+      ],
+      "cost": "thấp",
+      "demo": "ExamplePatterns",
+      "combos": [
+        "PhotoCard"
+      ],
+      "group": "R8"
+    },
+    {
+      "name": "PhotoCard",
+      "path": "src/kit",
+      "does": "Thẻ ảnh thật kèm credit",
+      "fits": "Ảnh tư liệu cần ghi công",
+      "avoid": "Ảnh không có license",
+      "layers": [
+        "information"
+      ],
+      "cost": "thấp",
+      "demo": "ExamplePatterns",
+      "combos": [
+        "SourceLine"
+      ],
+      "group": "R8"
+    },
+    {
+      "name": "FactCard",
+      "path": "src/kit",
+      "does": "Thẻ thông tin: tiêu đề + 1–2 dòng",
+      "fits": "Dữ kiện ngắn",
+      "avoid": "Đoạn dài",
+      "layers": [
+        "information",
+        "typography"
+      ],
+      "cost": "thấp",
+      "demo": "Scene-S3",
+      "combos": [
+        "Chip"
+      ],
+      "group": "R8"
+    },
+    {
+      "name": "StackedBar",
+      "path": "src/library",
+      "does": "Cột xếp chồng tỉ lệ thành phần",
+      "fits": "So sánh thành phần phần trăm",
+      "avoid": "Dữ liệu quá nhiều nhóm",
+      "layers": [
+        "information"
+      ],
+      "cost": "thấp",
+      "demo": "Gallery",
+      "combos": [
+        "VerticalScale"
+      ],
+      "group": "R8"
+    },
+    {
+      "name": "VerticalScale",
+      "path": "src/library",
+      "does": "Thang dọc có mốc giá trị",
+      "fits": "Nhấn một mốc trên thang",
+      "avoid": null,
+      "layers": [
+        "information"
+      ],
+      "cost": "thấp",
+      "demo": "ToolboxDemo",
+      "combos": [
+        "StackedBar"
+      ],
+      "group": "R8"
+    },
+    {
+      "name": "Subtitle",
+      "group": "R8",
+      "path": "src/library",
+      "does": "Khối chữ của một shot trong vùng an toàn 9:16, mọi dòng biến mất cùng lúc trước khi shot hết",
+      "fits": "Chữ khoá/tiêu đề của shot",
+      "avoid": "Thay cho phụ đề karaoke",
+      "layers": [
+        "typography"
+      ],
+      "cost": "thấp",
+      "demo": "ToolboxDemo",
+      "combos": [
+        "KineticText"
+      ]
+    }
+  ]
+}

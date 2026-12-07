@@ -1,0 +1,551 @@
+{
+  "version": 1,
+  "scale": "0–3: 0 chưa có · 1 có spec/demo · 2 dùng trong ≥1 phim thật và đạt QA · 3 tự động hoặc đo được, dùng lại ≥2 phim không phải sửa",
+  "tiers": {
+    "A": {
+      "name": "Điều phối",
+      "weight": 0.1
+    },
+    "B": {
+      "name": "Tri thức",
+      "weight": 0.1
+    },
+    "C": {
+      "name": "Sản xuất",
+      "weight": 0.35
+    },
+    "D": {
+      "name": "Chất lượng",
+      "weight": 0.15
+    },
+    "E": {
+      "name": "Tiền kỳ và Kể chuyện",
+      "weight": 0.2
+    },
+    "F": {
+      "name": "Nền tảng xưởng",
+      "weight": 0.1
+    }
+  },
+  "modules": [
+    {
+      "id": "M01",
+      "name": "Quy trình và gate",
+      "tier": "A",
+      "criteria": [
+        {
+          "id": "M01.C1",
+          "name": "Gate có tiêu chí qua, đi đủ thứ tự"
+        },
+        {
+          "id": "M01.C2",
+          "name": "Change request và rework ghi log"
+        },
+        {
+          "id": "M01.C3",
+          "name": "Metrics mỗi phim ghi đủ"
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "name": "Data contract",
+      "tier": "A",
+      "criteria": [
+        {
+          "id": "M02.C1",
+          "name": "Schema phủ mọi file bàn giao"
+        },
+        {
+          "id": "M02.C2",
+          "name": "Validate tự động trước gate"
+        },
+        {
+          "id": "M02.C3",
+          "name": "Từ vựng lớp thống nhất"
+        },
+        {
+          "id": "M02.C4",
+          "name": "Type TS sinh từ schema"
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "name": "Vai agent và điều phối",
+      "tier": "A",
+      "criteria": [
+        {
+          "id": "M03.C1",
+          "name": "Spec vai"
+        },
+        {
+          "id": "M03.C2",
+          "name": "Đóng gói thành skill"
+        },
+        {
+          "id": "M03.C3",
+          "name": "Tự giao việc, chạy song song"
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "name": "Layer Codex",
+      "tier": "B",
+      "criteria": [
+        {
+          "id": "M04.C1",
+          "name": "12 trang lớp có Signals"
+        },
+        {
+          "id": "M04.C2",
+          "name": "Patterns ghi khi hợp và khi không hợp"
+        },
+        {
+          "id": "M04.C3",
+          "name": "Ví dụ ở ít nhất 3 lĩnh vực"
+        },
+        {
+          "id": "M04.C4",
+          "name": "Kiểm chứng qua 2 lĩnh vực"
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "name": "Domain packs",
+      "tier": "B",
+      "criteria": [
+        {
+          "id": "M05.C1",
+          "name": "Gói có nguồn, giới hạn, bẫy"
+        },
+        {
+          "id": "M05.C2",
+          "name": "Gói đã qua phim thật"
+        },
+        {
+          "id": "M05.C3",
+          "name": "Lessons ghi lại sau phim"
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "name": "Tham khảo và series",
+      "tier": "B",
+      "criteria": [
+        {
+          "id": "M06.C1",
+          "name": "Reference study"
+        },
+        {
+          "id": "M06.C2",
+          "name": "Series bible"
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "name": "Kịch bản và nguồn",
+      "tier": "C",
+      "criteria": [
+        {
+          "id": "M07.C1",
+          "name": "Mọi dữ kiện có nguồn, ⚠ được duyệt"
+        },
+        {
+          "id": "M07.C2",
+          "name": "Mỗi shot có intent"
+        },
+        {
+          "id": "M07.C3",
+          "name": "Giữ đúng mức chắc chắn của nguồn"
+        }
+      ]
+    },
+    {
+      "id": "M08",
+      "name": "Look development",
+      "tier": "C",
+      "criteria": [
+        {
+          "id": "M08.C1",
+          "name": "2–3 hướng khác nhau thật"
+        },
+        {
+          "id": "M08.C2",
+          "name": "Style guide nối về intent"
+        },
+        {
+          "id": "M08.C3",
+          "name": "Novelty check"
+        },
+        {
+          "id": "M08.C4",
+          "name": "Vẽ theo ảnh tham chiếu"
+        }
+      ]
+    },
+    {
+      "id": "M09",
+      "name": "Hình 2D nhiều lớp",
+      "tier": "C",
+      "criteria": [
+        {
+          "id": "M09.C1",
+          "name": "Chiều sâu nhiều lớp"
+        },
+        {
+          "id": "M09.C2",
+          "name": "Ánh sáng đổi theo ý từng chương"
+        },
+        {
+          "id": "M09.C3",
+          "name": "Chủ thể đúng hình, không nhầm vật"
+        },
+        {
+          "id": "M09.C4",
+          "name": "Bake lớp nặng, render ổn định"
+        }
+      ]
+    },
+    {
+      "id": "M10",
+      "name": "3D hero prop",
+      "tier": "C",
+      "criteria": [
+        {
+          "id": "M10.C1",
+          "name": "Module có trong toolkit"
+        },
+        {
+          "id": "M10.C2",
+          "name": "Khớp phong cách minh hoạ"
+        },
+        {
+          "id": "M10.C3",
+          "name": "Dùng trong phim thật"
+        },
+        {
+          "id": "M10.C4",
+          "name": "Tốc độ render chấp nhận được"
+        }
+      ]
+    },
+    {
+      "id": "M11",
+      "name": "Nhân vật và mascot",
+      "tier": "C",
+      "criteria": [
+        {
+          "id": "M11.C1",
+          "name": "Rig nhân vật"
+        },
+        {
+          "id": "M11.C2",
+          "name": "Lip-sync"
+        },
+        {
+          "id": "M11.C3",
+          "name": "Dùng trong phim thật"
+        }
+      ]
+    },
+    {
+      "id": "M12",
+      "name": "Chuyển động và dựng",
+      "tier": "C",
+      "criteria": [
+        {
+          "id": "M12.C1",
+          "name": "Hình bám lời"
+        },
+        {
+          "id": "M12.C2",
+          "name": "Thư viện motion tái dùng"
+        },
+        {
+          "id": "M12.C3",
+          "name": "Camera và chuyển cảnh phục vụ ý"
+        },
+        {
+          "id": "M12.C4",
+          "name": "Code sạch lỗi"
+        }
+      ]
+    },
+    {
+      "id": "M13",
+      "name": "Chữ và phụ đề",
+      "tier": "C",
+      "criteria": [
+        {
+          "id": "M13.C1",
+          "name": "Đọc được trên điện thoại"
+        },
+        {
+          "id": "M13.C2",
+          "name": "Karaoke khớp từng từ"
+        },
+        {
+          "id": "M13.C3",
+          "name": "Đo độ lệch tự động"
+        },
+        {
+          "id": "M13.C4",
+          "name": "Dòng nguồn trên màn hình"
+        }
+      ]
+    },
+    {
+      "id": "M14",
+      "name": "Giọng đọc",
+      "tier": "C",
+      "criteria": [
+        {
+          "id": "M14.C1",
+          "name": "Giọng được duyệt ở G4"
+        },
+        {
+          "id": "M14.C2",
+          "name": "Kiểm phát âm tự động"
+        },
+        {
+          "id": "M14.C3",
+          "name": "Sửa phát âm không đổi lời"
+        },
+        {
+          "id": "M14.C4",
+          "name": "Tốc độ đọc khớp brief"
+        }
+      ]
+    },
+    {
+      "id": "M15",
+      "name": "Nhạc, SFX, mix",
+      "tier": "C",
+      "criteria": [
+        {
+          "id": "M15.C1",
+          "name": "Nhạc bám mốc cảnh"
+        },
+        {
+          "id": "M15.C2",
+          "name": "Thư viện SFX"
+        },
+        {
+          "id": "M15.C3",
+          "name": "Đạt loudness ngay khi render"
+        },
+        {
+          "id": "M15.C4",
+          "name": "Nhạc được người nghe đánh giá"
+        }
+      ]
+    },
+    {
+      "id": "M25",
+      "name": "Kho năng lực và luồng diễn",
+      "tier": "C",
+      "criteria": [
+        {
+          "id": "M25.C1",
+          "name": "Mọi công cụ có thẻ năng lực và demo"
+        },
+        {
+          "id": "M25.C2",
+          "name": "Shot ghi tools kèm why, validate kiểm"
+        },
+        {
+          "id": "M25.C3",
+          "name": "Hành động bám từ qua cue sheet"
+        },
+        {
+          "id": "M25.C4",
+          "name": "Editor tách khỏi dựng shot"
+        },
+        {
+          "id": "M25.C5",
+          "name": "Thống kê tỉ lệ dùng kho sau mỗi phim"
+        }
+      ]
+    },
+    {
+      "id": "M16",
+      "name": "Kiểm tra kỹ thuật tự động",
+      "tier": "D",
+      "criteria": [
+        {
+          "id": "M16.C1",
+          "name": "validate, tsc, eslint"
+        },
+        {
+          "id": "M16.C2",
+          "name": "Contact sheet và đo loudness"
+        },
+        {
+          "id": "M16.C3",
+          "name": "Kết quả ghi thẳng vào qa-report"
+        }
+      ]
+    },
+    {
+      "id": "M17",
+      "name": "Rubric và người xem",
+      "tier": "D",
+      "criteria": [
+        {
+          "id": "M17.C1",
+          "name": "Rubric phủ mọi shot"
+        },
+        {
+          "id": "M17.C2",
+          "name": "QA không bỏ sót lỗi"
+        },
+        {
+          "id": "M17.C3",
+          "name": "Điểm người xem"
+        }
+      ]
+    },
+    {
+      "id": "M18",
+      "name": "Concept (G0)",
+      "tier": "E",
+      "criteria": [
+        {
+          "id": "M18.C1",
+          "name": "Có tiêu chí chọn ý tưởng trước khi làm"
+        },
+        {
+          "id": "M18.C2",
+          "name": "Hook viết và thử trước khi viết kịch bản"
+        },
+        {
+          "id": "M18.C3",
+          "name": "Brief có câu hỏi và kết quả"
+        }
+      ]
+    },
+    {
+      "id": "M19",
+      "name": "Story Craft",
+      "tier": "E",
+      "criteria": [
+        {
+          "id": "M19.C1",
+          "name": "Chuẩn cấu trúc kể chuyện"
+        },
+        {
+          "id": "M19.C2",
+          "name": "Rubric chấm 'hay'"
+        },
+        {
+          "id": "M19.C3",
+          "name": "Phản biện kịch bản (table read)"
+        }
+      ]
+    },
+    {
+      "id": "M20",
+      "name": "Animatic (G2.5)",
+      "tier": "E",
+      "criteria": [
+        {
+          "id": "M20.C1",
+          "name": "Gate G2.5 trong workflow"
+        },
+        {
+          "id": "M20.C2",
+          "name": "Animatic có giọng tạm"
+        }
+      ]
+    },
+    {
+      "id": "M21",
+      "name": "Trải nghiệm người xem",
+      "tier": "E",
+      "criteria": [
+        {
+          "id": "M21.C1",
+          "name": "Test với 3–5 người xem đúng đối tượng"
+        },
+        {
+          "id": "M21.C2",
+          "name": "Hiểu được khi tắt tiếng"
+        },
+        {
+          "id": "M21.C3",
+          "name": "Khung hình đầu giữ chân người xem"
+        },
+        {
+          "id": "M21.C4",
+          "name": "Chuẩn tiếp cận"
+        }
+      ]
+    },
+    {
+      "id": "M22",
+      "name": "Thư viện tài sản và bản sắc",
+      "tier": "F",
+      "criteria": [
+        {
+          "id": "M22.C1",
+          "name": "Tài sản dùng lại được qua phim"
+        },
+        {
+          "id": "M22.C2",
+          "name": "Bộ nhận diện kênh"
+        },
+        {
+          "id": "M22.C3",
+          "name": "Sổ đăng ký bản quyền"
+        },
+        {
+          "id": "M22.C4",
+          "name": "Asset theo Asset Contract"
+        }
+      ]
+    },
+    {
+      "id": "M23",
+      "name": "Studio Ops",
+      "tier": "F",
+      "criteria": [
+        {
+          "id": "M23.C1",
+          "name": "Phiên bản và changelog toolkit"
+        },
+        {
+          "id": "M23.C2",
+          "name": "Test hồi quy bằng golden frame"
+        },
+        {
+          "id": "M23.C3",
+          "name": "Kiểm tra tự động trước gate"
+        }
+      ]
+    },
+    {
+      "id": "M24",
+      "name": "Rights & Ethics",
+      "tier": "F",
+      "criteria": [
+        {
+          "id": "M24.C1",
+          "name": "Ghi nguồn trên màn hình"
+        },
+        {
+          "id": "M24.C2",
+          "name": "Công khai phần dùng AI"
+        },
+        {
+          "id": "M24.C3",
+          "name": "Nhạy cảm văn hoá"
+        }
+      ]
+    }
+  ]
+}

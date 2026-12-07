@@ -1,0 +1,959 @@
+{
+  "version": 1,
+  "groups": {
+    "R1": "Draw",
+    "R2": "World",
+    "R3": "Light",
+    "R4": "Atmosphere",
+    "R5": "Hero 3D",
+    "R6": "Cast",
+    "R7": "Motion",
+    "R8": "Type & Info",
+    "R9": "Edit",
+    "R10": "Audio",
+    "R11": "Preview & Check"
+  },
+  "tools": [
+    {
+      "name": "RoughShape",
+      "path": "src/library",
+      "does": "Vẽ hình/đường bằng roughjs: nét tay, seed cố định nên mỗi lần render ra cùng một nét",
+      "fits": "Phim phong cách vẽ tay; lớp chú thích trên phim vector (khoanh, gạch chân, mũi tên chỉ chi tiết, sơ đồ phác)",
+      "avoid": "Làm nền chính của cảnh cần chất liệu thật (kim loại, thuỷ tinh)",
+      "layers": [
+        "surface"
+      ],
+      "cost": "thấp",
+      "demo": "Gallery",
+      "combos": [
+        "DrawPath",
+        "PaperTexture"
+      ],
+      "group": "R1",
+      "demo_verified": true
+    },
+    {
+      "name": "DrawPath",
+      "path": "src/library",
+      "does": "Vẽ dần nét theo path (evolvePath), tham số tiến độ",
+      "fits": "Nhấn chi tiết đang được nói tới, vẽ đường đi/sơ đồ",
+      "avoid": "Path quá dài hoặc phức tạp làm render chậm",
+      "layers": [
+        "surface",
+        "motion-camera"
+      ],
+      "cost": "thấp",
+      "demo": "Gallery",
+      "combos": [
+        "RoughShape"
+      ],
+      "group": "R1",
+      "demo_verified": true
+    },
+    {
+      "name": "PaperTexture",
+      "path": "src/library",
+      "does": "Texture giấy, vignette, hạt",
+      "fits": "Phim phong cách giấy/sketch",
+      "avoid": "Phim cần nền sạch, hiện đại",
+      "layers": [
+        "surface"
+      ],
+      "cost": "thấp",
+      "demo": "Gallery",
+      "combos": [
+        "RoughShape"
+      ],
+      "group": "R1",
+      "demo_verified": true
+    },
+    {
+      "name": "MaterialDefs",
+      "path": "src/stage",
+      "does": "Bộ gradient/filter chất liệu SVG dùng chung (cel shading, kim loại, gốm)",
+      "fits": "Cần chất liệu nhất quán trong nhiều cảnh",
+      "avoid": "Phim phẳng 2D không đổ khối",
+      "layers": [
+        "surface",
+        "light"
+      ],
+      "cost": "thấp",
+      "demo": "ExampleCafe",
+      "combos": [
+        "LightSetup",
+        "ContactShadow"
+      ],
+      "group": "R1",
+      "demo_verified": true
+    },
+    {
+      "name": "Stage",
+      "path": "src/stage",
+      "does": "Khung cảnh nhiều lớp với camera, độ sâu và DOF tự động",
+      "fits": "Cảnh cần chiều sâu và parallax",
+      "avoid": "Cảnh phẳng chỉ có chữ/sơ đồ",
+      "layers": [
+        "space"
+      ],
+      "cost": "vừa",
+      "demo": "ExampleCafe",
+      "combos": [
+        "Layer",
+        "Camera2D"
+      ],
+      "group": "R2",
+      "demo_verified": true
+    },
+    {
+      "name": "Layer",
+      "path": "src/stage",
+      "does": "Một lớp cảnh có độ sâu, blur ghi đè, blend cho lớp ánh sáng",
+      "fits": "Tách tiền cảnh/hậu cảnh",
+      "avoid": null,
+      "layers": [
+        "space"
+      ],
+      "cost": "vừa",
+      "demo": "ExampleCafe",
+      "combos": [
+        "Stage"
+      ],
+      "group": "R2",
+      "demo_verified": true
+    },
+    {
+      "name": "BakedCard",
+      "path": "src/stage3d",
+      "does": "Hiện ảnh nền đã bake (PNG) làm nền cho 3D",
+      "fits": "Lớp nặng đã bake để render ổn định",
+      "avoid": "Nền cần đổi theo frame",
+      "layers": [
+        "space"
+      ],
+      "cost": "thấp",
+      "demo": "ExampleHero3D",
+      "combos": [
+        "bake_backdrop.py"
+      ],
+      "group": "R2",
+      "demo_verified": true
+    },
+    {
+      "name": "Svg",
+      "group": "R2",
+      "path": "src/stage",
+      "does": "Khung SVG 1080x1920 cho nội dung một lớp",
+      "fits": "Mọi lớp vẽ bằng SVG trong Stage",
+      "avoid": null,
+      "layers": [
+        "space"
+      ],
+      "cost": "thấp",
+      "demo": "ExampleCafe",
+      "combos": [
+        "Layer"
+      ],
+      "demo_verified": true
+    },
+    {
+      "name": "LightSetup",
+      "path": "src/stage",
+      "does": "Kiểu dữ liệu ánh sáng của cảnh (hướng, màu, cường độ); EXAMPLE_LIGHTS làm mẫu",
+      "fits": "Mỗi chương một key light riêng, asset nhận chung",
+      "avoid": null,
+      "layers": [
+        "light"
+      ],
+      "cost": "thấp",
+      "demo": "ToolboxDemo",
+      "combos": [
+        "Grade",
+        "KeyGlow",
+        "ContactShadow"
+      ],
+      "group": "R3",
+      "demo_verified": true
+    },
+    {
+      "name": "KeyGlow",
+      "path": "src/stage",
+      "does": "Vầng sáng mềm của key light (blend screen)",
+      "fits": "Nhấn nguồn sáng chính",
+      "avoid": "Cảnh trung tính cần ánh sáng đều",
+      "layers": [
+        "light"
+      ],
+      "cost": "thấp",
+      "demo": "ExampleCafe",
+      "combos": [
+        "LightSetup",
+        "Grade"
+      ],
+      "group": "R3",
+      "demo_verified": true
+    },
+    {
+      "name": "LightRays",
+      "path": "src/stage",
+      "does": "Tia sáng toả từ nguồn, rung nhẹ",
+      "fits": "Không khí có bụi, cửa sổ, nắng xiên",
+      "avoid": "Cảnh trong sạch, tối giản",
+      "layers": [
+        "light",
+        "atmosphere"
+      ],
+      "cost": "thấp",
+      "demo": "ExampleCafe",
+      "combos": [
+        "DustMotes",
+        "KeyGlow"
+      ],
+      "group": "R3",
+      "demo_verified": true
+    },
+    {
+      "name": "Grade",
+      "path": "src/stage",
+      "does": "Grade màu toàn cảnh (soft-light), vignette, tối góc",
+      "fits": "Khoá tông cho cả chương",
+      "avoid": null,
+      "layers": [
+        "light"
+      ],
+      "cost": "thấp",
+      "demo": "ExampleCafe",
+      "combos": [
+        "LightSetup"
+      ],
+      "group": "R3",
+      "demo_verified": true
+    },
+    {
+      "name": "ContactShadow",
+      "path": "src/stage",
+      "does": "Bóng tiếp xúc dưới vật đặt trên mặt phẳng, lệch theo hướng sáng",
+      "fits": "Vật cần dính xuống mặt bàn/sàn",
+      "avoid": null,
+      "layers": [
+        "light",
+        "surface"
+      ],
+      "cost": "thấp",
+      "demo": "ExampleCafe",
+      "combos": [
+        "LightSetup",
+        "MaterialDefs"
+      ],
+      "group": "R3",
+      "demo_verified": true
+    },
+    {
+      "name": "StudioEnv",
+      "path": "src/stage3d",
+      "does": "Môi trường phản chiếu (IBL) cho thuỷ tinh, kim loại, chất lỏng 3D",
+      "fits": "Mọi cảnh có hero prop 3D",
+      "avoid": "Cảnh không có 3D",
+      "layers": [
+        "light",
+        "surface"
+      ],
+      "cost": "thấp",
+      "demo": "ExampleHero3D",
+      "combos": [
+        "GlassShell"
+      ],
+      "group": "R3",
+      "demo_verified": true
+    },
+    {
+      "name": "Steam",
+      "path": "src/stage",
+      "does": "Làn hơi nước uốn theo sin, mờ dần khi lên cao",
+      "fits": "Đồ nóng, nhà bếp",
+      "avoid": "Đồ lạnh",
+      "layers": [
+        "atmosphere"
+      ],
+      "cost": "thấp",
+      "demo": "ExampleCafe",
+      "combos": [
+        "LightRays"
+      ],
+      "group": "R4",
+      "demo_verified": true
+    },
+    {
+      "name": "DustMotes",
+      "path": "src/stage",
+      "does": "Hạt bụi lơ lửng trong tia nắng, xác định theo seed",
+      "fits": "Có tia sáng xiên",
+      "avoid": "Cảnh sạch tối giản",
+      "layers": [
+        "atmosphere"
+      ],
+      "cost": "thấp",
+      "demo": "ExampleCafe",
+      "combos": [
+        "LightRays"
+      ],
+      "group": "R4",
+      "demo_verified": true
+    },
+    {
+      "name": "Bokeh",
+      "path": "src/stage",
+      "does": "Đốm sáng tròn mờ ở hậu cảnh, thở nhẹ",
+      "fits": "Cảnh đêm, quán, ánh đèn xa",
+      "avoid": "Cảnh ban ngày gắt",
+      "layers": [
+        "atmosphere"
+      ],
+      "cost": "thấp",
+      "demo": "ExampleCafe",
+      "combos": [
+        "Grade"
+      ],
+      "group": "R4",
+      "demo_verified": true
+    },
+    {
+      "name": "FilmGrain",
+      "path": "src/stage",
+      "does": "Hạt phim rất nhẹ, đổi mỗi 2 frame",
+      "fits": "Cần chất điện ảnh",
+      "avoid": "Phim phẳng sạch",
+      "layers": [
+        "atmosphere",
+        "surface"
+      ],
+      "cost": "thấp",
+      "demo": "ExampleCafe",
+      "combos": [
+        "Grade"
+      ],
+      "group": "R4",
+      "demo_verified": true
+    },
+    {
+      "name": "GlassShell",
+      "path": "src/stage3d",
+      "does": "Vỏ thuỷ tinh theo VesselShape, có khúc xạ",
+      "fits": "Vật cần thuỷ tinh/khúc xạ, camera xoay quanh",
+      "avoid": "Cảnh nền SVG phẳng không có vật anh hùng",
+      "layers": [
+        "surface",
+        "light"
+      ],
+      "cost": "~2 giây/khung",
+      "demo": "ExampleHero3D",
+      "combos": [
+        "LayeredLiquid",
+        "IceCubes",
+        "StudioEnv"
+      ],
+      "group": "R5",
+      "demo_verified": true
+    },
+    {
+      "name": "LayeredLiquid",
+      "path": "src/stage3d",
+      "does": "Chất lỏng nhiều lớp trong vật chứa",
+      "fits": "Thức uống nhiều tầng",
+      "avoid": null,
+      "layers": [
+        "surface"
+      ],
+      "cost": "~2 giây/khung",
+      "demo": "ExampleHero3D",
+      "combos": [
+        "GlassShell"
+      ],
+      "group": "R5",
+      "demo_verified": true
+    },
+    {
+      "name": "IceCubes",
+      "path": "src/stage3d",
+      "does": "Đá viên trong suốt (transmission), bập bềnh theo frame",
+      "fits": "Đồ lạnh",
+      "avoid": null,
+      "layers": [
+        "surface"
+      ],
+      "cost": "~2 giây/khung",
+      "demo": "ExampleHero3D",
+      "combos": [
+        "GlassShell",
+        "Condensation"
+      ],
+      "group": "R5",
+      "demo_verified": true
+    },
+    {
+      "name": "Condensation",
+      "path": "src/stage3d",
+      "does": "Giọt đọng trên thành ngoài vật lạnh, seed cố định",
+      "fits": "Đồ lạnh",
+      "avoid": null,
+      "layers": [
+        "surface"
+      ],
+      "cost": "~2 giây/khung",
+      "demo": "ExampleHero3D",
+      "combos": [
+        "GlassShell"
+      ],
+      "group": "R5",
+      "demo_verified": true
+    },
+    {
+      "name": "OrbitRig",
+      "path": "src/stage3d",
+      "does": "Đặt camera theo frame: xoay quanh trục đứng, khoảng cách, độ cao, điểm nhìn",
+      "fits": "Hero prop cần xoay quanh",
+      "avoid": null,
+      "layers": [
+        "motion-camera"
+      ],
+      "cost": "thấp",
+      "demo": "ExampleHero3D",
+      "combos": [
+        "GlassShell"
+      ],
+      "group": "R5",
+      "demo_verified": true
+    },
+    {
+      "name": "GltfAsset",
+      "path": "src/stage3d",
+      "does": "Nạp .gltf/.glb từ thư viện asset 3D, chuẩn hoá tỉ lệ + gốc toạ độ, đổi vật liệu (original/toon/clay/flat), diễn theo state idle/spin/float theo Asset Contract",
+      "fits": "Prop có hình dạng phức tạp khó dựng bằng code (đồ ăn, đồ gỗ, container); cần camera xoay quanh",
+      "avoid": "Vật chỉ cần thuỷ tinh/chất lỏng (dùng GlassShell); asset chưa có thẻ nguồn trong library-assets/3d",
+      "layers": [
+        "surface",
+        "subject"
+      ],
+      "cost": "~2 giây/khung",
+      "demo": "ExampleGltf3D",
+      "combos": [
+        "applyStyle",
+        "LightFromSetup",
+        "ContactShadow3D",
+        "StudioEnv"
+      ],
+      "group": "R5",
+      "demo_verified": true
+    },
+    {
+      "name": "applyStyle",
+      "path": "src/stage3d",
+      "does": "Đổi vật liệu của asset GLTF sang toon (đổ bóng bậc thang + viền), clay, flat theo bảng màu phim, hoặc giữ PBR và chỉnh tông",
+      "fits": "Cho asset scan/PBR hợp với nền SVG minh hoạ",
+      "avoid": "Muốn giữ nguyên ảnh thật (dùng style original)",
+      "layers": [
+        "surface"
+      ],
+      "cost": "~2 giây/khung",
+      "demo": "ExampleGltf3D",
+      "combos": [
+        "GltfAsset"
+      ],
+      "group": "R5",
+      "demo_verified": true
+    },
+    {
+      "name": "LightFromSetup",
+      "path": "src/stage3d",
+      "does": "Dựng key/fill/rim 3D từ LightSetup của cảnh (cùng nguồn với Grade/KeyGlow)",
+      "fits": "Asset 3D đặt cạnh lớp SVG, cần khớp hướng và màu sáng",
+      "avoid": "Cảnh toàn SVG không có vật 3D",
+      "layers": [
+        "light"
+      ],
+      "cost": "rẻ",
+      "demo": "ExampleGltf3D",
+      "combos": [
+        "GltfAsset",
+        "StudioEnv"
+      ],
+      "group": "R5",
+      "demo_verified": true
+    },
+    {
+      "name": "ContactShadow3D",
+      "path": "src/stage3d",
+      "does": "Bóng tiếp xúc mềm dưới vật 3D, thay shadow map",
+      "fits": "Vật 3D đặt trên mặt bàn/nền để không bị nổi",
+      "avoid": "Cần bóng đổ dài theo hướng sáng",
+      "layers": [
+        "light"
+      ],
+      "cost": "rẻ",
+      "demo": "ExampleGltf3D",
+      "combos": [
+        "GltfAsset"
+      ],
+      "group": "R5",
+      "demo_verified": true
+    },
+    {
+      "name": "fitObject",
+      "path": "src/stage3d",
+      "does": "Chuẩn hoá kích thước và gốc toạ độ (đáy hoặc tâm) của object 3D bất kỳ",
+      "fits": "Mọi asset ngoài trước khi đặt vào cảnh",
+      "avoid": "",
+      "layers": [
+        "surface"
+      ],
+      "cost": "rẻ",
+      "demo": "ExampleGltf3D",
+      "combos": [
+        "GltfAsset"
+      ],
+      "group": "R5",
+      "demo_verified": true
+    },
+    {
+      "name": "asset3d.py",
+      "path": "tools",
+      "does": "Tìm, tải (Poly Haven CC0), đăng ký asset 3D, kiểm giấy phép; ghi asset.json và rights.json",
+      "fits": "Cần prop 3D có sẵn thay vì dựng tay",
+      "avoid": "Nguồn giấy phép không rõ hoặc NC/ND",
+      "layers": [
+        "source"
+      ],
+      "cost": "vài giây",
+      "demo": "ExampleGltf3D",
+      "combos": [
+        "GltfAsset"
+      ],
+      "group": "R5",
+      "demo_verified": true
+    },
+    {
+      "name": "Character",
+      "path": "src/character",
+      "does": "Rig nhân vật: IK tay, tư thế nội suy theo khoá, chớp mắt, biểu cảm",
+      "fits": "Phim có characters: true",
+      "avoid": "Phim không có nhân vật",
+      "layers": [
+        "character"
+      ],
+      "cost": "vừa",
+      "demo": "ExampleCafe",
+      "combos": [
+        "poseAt",
+        "blinkOpen",
+        "MAI"
+      ],
+      "group": "R6",
+      "demo_verified": true
+    },
+    {
+      "name": "Mascot",
+      "path": "src/character",
+      "does": "Linh vật dùng lại qua nhiều phim, nhận state/pose",
+      "fits": "Series cần linh vật nhận diện",
+      "avoid": null,
+      "layers": [
+        "character"
+      ],
+      "cost": "thấp",
+      "demo": "ExamplePatterns",
+      "combos": [
+        "Character"
+      ],
+      "group": "R6",
+      "demo_verified": true
+    },
+    {
+      "name": "CafeHand",
+      "group": "R6",
+      "path": "src/library-assets",
+      "does": "Bàn tay + cẳng tay nhìn nghiêng theo Asset Contract (state grip/open, progress đưa tay vào)",
+      "fits": "Cảnh pha, rót, cầm vật không cần mặt người",
+      "avoid": "Cần chân dung hoặc gương mặt người thật (chỉ vẽ dáng xa/bóng lưng)",
+      "layers": [
+        "character"
+      ],
+      "cost": "thấp",
+      "demo": "ToolboxDemo",
+      "combos": [
+        "ContactShadow",
+        "LightSetup"
+      ],
+      "demo_verified": true
+    },
+    {
+      "name": "SeatedGuest",
+      "group": "R6",
+      "path": "src/library-assets",
+      "does": "Bóng lưng khách ngồi ghế thấp (state sit/lean-in)",
+      "fits": "Bối cảnh quán, người xem nhập vai",
+      "avoid": "Cần chân dung hoặc gương mặt người thật (chỉ vẽ dáng xa/bóng lưng)",
+      "layers": [
+        "character"
+      ],
+      "cost": "thấp",
+      "demo": "ToolboxDemo",
+      "combos": [
+        "Grade"
+      ],
+      "demo_verified": true
+    },
+    {
+      "name": "StreetVendor",
+      "group": "R6",
+      "path": "src/library-assets",
+      "does": "Người bán hàng rong dáng xa, nón lá, gánh, bếp (state crouch/tend-stove)",
+      "fits": "Bối cảnh lịch sử, văn hoá, dáng xa tôn trọng",
+      "avoid": "Cần chân dung hoặc gương mặt người thật (chỉ vẽ dáng xa/bóng lưng)",
+      "layers": [
+        "character",
+        "space"
+      ],
+      "cost": "thấp",
+      "demo": "ToolboxDemo",
+      "combos": [
+        "Steam",
+        "Lantern"
+      ],
+      "demo_verified": true
+    },
+    {
+      "name": "Camera2D",
+      "path": "src/library",
+      "does": "Máy quay 2D nội suy theo khoá (pan, zoom)",
+      "fits": "Chuyển ý, lấy nét chi tiết",
+      "avoid": "Cảnh tĩnh có chữ",
+      "layers": [
+        "motion-camera"
+      ],
+      "cost": "thấp",
+      "demo": "Gallery",
+      "combos": [
+        "Parallax",
+        "cameraAt"
+      ],
+      "group": "R7",
+      "demo_verified": true
+    },
+    {
+      "name": "Parallax",
+      "path": "src/library",
+      "does": "Dịch lớp theo độ sâu khi camera chuyển",
+      "fits": "Cảnh nhiều lớp",
+      "avoid": null,
+      "layers": [
+        "space",
+        "motion-camera"
+      ],
+      "cost": "thấp",
+      "demo": "ToolboxDemo",
+      "combos": [
+        "Camera2D"
+      ],
+      "group": "R7",
+      "demo_verified": true
+    },
+    {
+      "name": "MorphShape",
+      "path": "src/library",
+      "does": "Biến hình giữa hai path (flubber)",
+      "fits": "Chuyển một vật thành vật khác",
+      "avoid": "Hai hình quá khác nhau",
+      "layers": [
+        "motion-camera"
+      ],
+      "cost": "thấp",
+      "demo": "Gallery",
+      "combos": [
+        "DrawPath"
+      ],
+      "group": "R7",
+      "demo_verified": true
+    },
+    {
+      "name": "KineticText",
+      "path": "src/library",
+      "does": "Chữ chuyển động theo biến thể (title, nhấn từ)",
+      "fits": "Tiêu đề, nhấn từ khoá",
+      "avoid": "Dùng thay phụ đề",
+      "layers": [
+        "typography",
+        "motion-camera"
+      ],
+      "cost": "thấp",
+      "demo": "Gallery",
+      "combos": [
+        "HookTitle"
+      ],
+      "group": "R7",
+      "demo_verified": true
+    },
+    {
+      "name": "shakeOffset",
+      "path": "src/library",
+      "does": "Độ lệch rung theo frame",
+      "fits": "Va chạm, nhấn mạnh",
+      "avoid": "Cảnh yên tĩnh",
+      "layers": [
+        "motion-camera"
+      ],
+      "cost": "thấp",
+      "demo": "ToolboxDemo",
+      "combos": [
+        "Camera2D"
+      ],
+      "group": "R7",
+      "demo_verified": true
+    },
+    {
+      "name": "ParallaxLayer",
+      "group": "R7",
+      "path": "src/library",
+      "does": "Một lớp của Parallax: depth 0 = đứng yên, 1 = theo máy quay; blur cho tiền cảnh",
+      "fits": "Tạo độ sâu khi camera dịch",
+      "avoid": null,
+      "layers": [
+        "space"
+      ],
+      "cost": "thấp",
+      "demo": "ToolboxDemo",
+      "combos": [
+        "Parallax"
+      ],
+      "demo_verified": true
+    },
+    {
+      "name": "KaraokeCaptions",
+      "path": "src/kit",
+      "does": "Phụ đề karaoke theo từng từ từ words.json",
+      "fits": "Mọi phim có subtitles: true",
+      "avoid": null,
+      "layers": [
+        "typography",
+        "information"
+      ],
+      "cost": "thấp",
+      "demo": "ExamplePatterns",
+      "combos": [
+        "groupWords",
+        "word_timings.py"
+      ],
+      "group": "R8",
+      "demo_verified": true
+    },
+    {
+      "name": "HookTitle",
+      "path": "src/kit",
+      "does": "Tiêu đề câu hỏi mở phim, phần lead tô màu riêng, đọc được trong ~2 giây",
+      "fits": "3 giây đầu",
+      "avoid": null,
+      "layers": [
+        "typography",
+        "narrative"
+      ],
+      "cost": "thấp",
+      "demo": "ExamplePatterns",
+      "combos": [
+        "KineticText"
+      ],
+      "group": "R8",
+      "demo_verified": true
+    },
+    {
+      "name": "SourceLine",
+      "path": "src/kit",
+      "does": "Dòng nguồn hiện trên màn hình",
+      "fits": "Shot có sources",
+      "avoid": null,
+      "layers": [
+        "information"
+      ],
+      "cost": "thấp",
+      "demo": "ExamplePatterns",
+      "combos": [
+        "PhotoCard"
+      ],
+      "group": "R8",
+      "demo_verified": true
+    },
+    {
+      "name": "PhotoCard",
+      "path": "src/kit",
+      "does": "Thẻ ảnh thật kèm credit",
+      "fits": "Ảnh tư liệu cần ghi công",
+      "avoid": "Ảnh không có license",
+      "layers": [
+        "information"
+      ],
+      "cost": "thấp",
+      "demo": "ExamplePatterns",
+      "combos": [
+        "SourceLine"
+      ],
+      "group": "R8",
+      "demo_verified": true
+    },
+    {
+      "name": "FactCard",
+      "path": "src/kit",
+      "does": "Thẻ thông tin: tiêu đề + 1–2 dòng",
+      "fits": "Dữ kiện ngắn",
+      "avoid": "Đoạn dài",
+      "layers": [
+        "information",
+        "typography"
+      ],
+      "cost": "thấp",
+      "demo": "Scene-S3",
+      "combos": [
+        "Chip"
+      ],
+      "group": "R8",
+      "demo_verified": true
+    },
+    {
+      "name": "StackedBar",
+      "path": "src/library",
+      "does": "Cột xếp chồng tỉ lệ thành phần",
+      "fits": "So sánh thành phần phần trăm",
+      "avoid": "Dữ liệu quá nhiều nhóm",
+      "layers": [
+        "information"
+      ],
+      "cost": "thấp",
+      "demo": "Gallery",
+      "combos": [
+        "VerticalScale"
+      ],
+      "group": "R8",
+      "demo_verified": true
+    },
+    {
+      "name": "VerticalScale",
+      "path": "src/library",
+      "does": "Thang dọc có mốc giá trị",
+      "fits": "Nhấn một mốc trên thang",
+      "avoid": null,
+      "layers": [
+        "information"
+      ],
+      "cost": "thấp",
+      "demo": "ToolboxDemo",
+      "combos": [
+        "StackedBar"
+      ],
+      "group": "R8",
+      "demo_verified": true
+    },
+    {
+      "name": "Subtitle",
+      "group": "R8",
+      "path": "src/library",
+      "does": "Khối chữ của một shot trong vùng an toàn 9:16, mọi dòng biến mất cùng lúc trước khi shot hết",
+      "fits": "Chữ khoá/tiêu đề của shot",
+      "avoid": "Thay cho phụ đề karaoke",
+      "layers": [
+        "typography"
+      ],
+      "cost": "thấp",
+      "demo": "ToolboxDemo",
+      "combos": [
+        "KineticText"
+      ],
+      "demo_verified": true
+    },
+    {
+      "name": "scenePlan",
+      "path": "src/kit",
+      "does": "Tính mốc từng câu trong cảnh từ vo.json + scenes.json",
+      "fits": "Mọi phim: hình bám lời",
+      "avoid": null,
+      "layers": [
+        "rhythm"
+      ],
+      "cost": "thấp",
+      "demo": "Scene-S1",
+      "combos": [
+        "timeline.py"
+      ],
+      "group": "R9",
+      "demo_verified": true
+    },
+    {
+      "name": "SceneTransition",
+      "path": "src/library",
+      "does": "Chuyển cảnh giữa hai cảnh theo loại",
+      "fits": "Đổi chương, đổi bối cảnh",
+      "avoid": "Cắt giữa lời",
+      "layers": [
+        "rhythm",
+        "motion-camera"
+      ],
+      "cost": "thấp",
+      "demo": "ToolboxDemo",
+      "combos": [
+        "scenePlan"
+      ],
+      "group": "R9",
+      "demo_verified": true
+    },
+    {
+      "name": "VoTrack",
+      "path": "src/kit",
+      "does": "Phát mọi câu lời dẫn của một cảnh theo plan (mỗi câu một <Vo> tại mốc scenePlan)",
+      "fits": "Mọi phim",
+      "avoid": null,
+      "layers": [
+        "sound",
+        "rhythm"
+      ],
+      "cost": "thấp",
+      "demo": "Scene-S1",
+      "combos": [
+        "Vo"
+      ],
+      "group": "R10",
+      "demo_verified": true
+    },
+    {
+      "name": "Sfx",
+      "path": "src/kit",
+      "does": "Hiệu ứng âm thanh theo [tên file, frame, âm lượng]",
+      "fits": "Gắn vào mốc cue, không gắn tay riêng lẻ",
+      "avoid": "Âm lượng > 0,35 chồng lên lời",
+      "layers": [
+        "sound"
+      ],
+      "cost": "thấp",
+      "demo": "Scene-S1",
+      "combos": [
+        "gen_sfx.py"
+      ],
+      "group": "R10",
+      "demo_verified": true
+    },
+    {
+      "name": "Gallery",
+      "path": "src/dev",
+      "does": "Trang thử thư viện, mở trong Studio, folder Dev",
+      "fits": "Xem công cụ trước khi chọn",
+      "avoid": null,
+      "layers": [],
+      "cost": "thấp",
+      "demo": "Gallery",
+      "combos": [
+        "contact_sheet.sh"
+      ],
+      "group": "R11",
+      "demo_verified": true
+    }
+  ],
+  "stats": {
+    "tools": 53,
+    "demo_verified": 53,
+    "groups": 11
+  }
+}

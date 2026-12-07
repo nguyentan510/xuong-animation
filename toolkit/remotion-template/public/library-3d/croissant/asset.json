@@ -1,0 +1,41 @@
+{
+  "id": "croissant",
+  "name": "Croissant",
+  "entry": "croissant_1k.gltf",
+  "kind": "gltf",
+  "resolution": "1k",
+  "source": "polyhaven",
+  "source_url": "https://polyhaven.com/a/croissant",
+  "license": "CC0-1.0",
+  "license_url": "https://polyhaven.com/license",
+  "authors": [
+    "Greg Zaal",
+    "Dario Barresi"
+  ],
+  "attribution_required": false,
+  "credit_line": "Poly Haven (CC0)",
+  "tags": [
+    "food",
+    "pastry",
+    "baked goods",
+    "french",
+    "breakfast",
+    "bakery",
+    "savory"
+  ],
+  "dimensions_m": [
+    0.2,
+    0.0755,
+    0.062
+  ],
+  "polycount": 1990,
+  "bytes": 2098773,
+  "fetched": "2026-12-07",
+  "files": [
+    "croissant_1k.gltf",
+    "textures/croissant_nor_gl_1k.jpg",
+    "textures/croissant_diff_1k.jpg",
+    "croissant.bin",
+    "textures/croissant_arm_1k.jpg"
+  ]
+}

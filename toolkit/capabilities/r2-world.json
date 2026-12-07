@@ -1,0 +1,72 @@
+{
+  "group": "R2",
+  "title": "World",
+  "capability": "Không gian nhiều lớp, độ sâu, bake",
+  "tools": [
+    {
+      "name": "Stage",
+      "path": "src/stage",
+      "does": "Khung cảnh nhiều lớp với camera, độ sâu và DOF tự động",
+      "fits": "Cảnh cần chiều sâu và parallax",
+      "avoid": "Cảnh phẳng chỉ có chữ/sơ đồ",
+      "layers": [
+        "space"
+      ],
+      "cost": "vừa",
+      "demo": "ExampleCafe",
+      "combos": [
+        "Layer",
+        "Camera2D"
+      ],
+      "group": "R2"
+    },
+    {
+      "name": "Layer",
+      "path": "src/stage",
+      "does": "Một lớp cảnh có độ sâu, blur ghi đè, blend cho lớp ánh sáng",
+      "fits": "Tách tiền cảnh/hậu cảnh",
+      "avoid": null,
+      "layers": [
+        "space"
+      ],
+      "cost": "vừa",
+      "demo": "ExampleCafe",
+      "combos": [
+        "Stage"
+      ],
+      "group": "R2"
+    },
+    {
+      "name": "BakedCard",
+      "path": "src/stage3d",
+      "does": "Hiện ảnh nền đã bake (PNG) làm nền cho 3D",
+      "fits": "Lớp nặng đã bake để render ổn định",
+      "avoid": "Nền cần đổi theo frame",
+      "layers": [
+        "space"
+      ],
+      "cost": "thấp",
+      "demo": "ExampleHero3D",
+      "combos": [
+        "bake_backdrop.py"
+      ],
+      "group": "R2"
+    },
+    {
+      "name": "Svg",
+      "group": "R2",
+      "path": "src/stage",
+      "does": "Khung SVG 1080x1920 cho nội dung một lớp",
+      "fits": "Mọi lớp vẽ bằng SVG trong Stage",
+      "avoid": null,
+      "layers": [
+        "space"
+      ],
+      "cost": "thấp",
+      "demo": "ExampleCafe",
+      "combos": [
+        "Layer"
+      ]
+    }
+  ]
+}

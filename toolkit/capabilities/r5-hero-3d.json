@@ -1,0 +1,192 @@
+{
+  "group": "R5",
+  "title": "Hero 3D",
+  "capability": "Thuỷ tinh, chất lỏng, đá, camera xoay quanh vật; nạp và chỉnh asset GLTF/GLB ngoài (có giấy phép)",
+  "tools": [
+    {
+      "name": "GlassShell",
+      "path": "src/stage3d",
+      "does": "Vỏ thuỷ tinh theo VesselShape, có khúc xạ",
+      "fits": "Vật cần thuỷ tinh/khúc xạ, camera xoay quanh",
+      "avoid": "Cảnh nền SVG phẳng không có vật anh hùng",
+      "layers": [
+        "surface",
+        "light"
+      ],
+      "cost": "~2 giây/khung",
+      "demo": "ExampleHero3D",
+      "combos": [
+        "LayeredLiquid",
+        "IceCubes",
+        "StudioEnv"
+      ],
+      "group": "R5"
+    },
+    {
+      "name": "LayeredLiquid",
+      "path": "src/stage3d",
+      "does": "Chất lỏng nhiều lớp trong vật chứa",
+      "fits": "Thức uống nhiều tầng",
+      "avoid": null,
+      "layers": [
+        "surface"
+      ],
+      "cost": "~2 giây/khung",
+      "demo": "ExampleHero3D",
+      "combos": [
+        "GlassShell"
+      ],
+      "group": "R5"
+    },
+    {
+      "name": "IceCubes",
+      "path": "src/stage3d",
+      "does": "Đá viên trong suốt (transmission), bập bềnh theo frame",
+      "fits": "Đồ lạnh",
+      "avoid": null,
+      "layers": [
+        "surface"
+      ],
+      "cost": "~2 giây/khung",
+      "demo": "ExampleHero3D",
+      "combos": [
+        "GlassShell",
+        "Condensation"
+      ],
+      "group": "R5"
+    },
+    {
+      "name": "Condensation",
+      "path": "src/stage3d",
+      "does": "Giọt đọng trên thành ngoài vật lạnh, seed cố định",
+      "fits": "Đồ lạnh",
+      "avoid": null,
+      "layers": [
+        "surface"
+      ],
+      "cost": "~2 giây/khung",
+      "demo": "ExampleHero3D",
+      "combos": [
+        "GlassShell"
+      ],
+      "group": "R5"
+    },
+    {
+      "name": "OrbitRig",
+      "path": "src/stage3d",
+      "does": "Đặt camera theo frame: xoay quanh trục đứng, khoảng cách, độ cao, điểm nhìn",
+      "fits": "Hero prop cần xoay quanh",
+      "avoid": null,
+      "layers": [
+        "motion-camera"
+      ],
+      "cost": "thấp",
+      "demo": "ExampleHero3D",
+      "combos": [
+        "GlassShell"
+      ],
+      "group": "R5"
+    },
+    {
+      "name": "GltfAsset",
+      "path": "src/stage3d",
+      "does": "Nạp .gltf/.glb từ thư viện asset 3D, chuẩn hoá tỉ lệ + gốc toạ độ, đổi vật liệu (original/toon/clay/flat), diễn theo state idle/spin/float theo Asset Contract",
+      "fits": "Prop có hình dạng phức tạp khó dựng bằng code (đồ ăn, đồ gỗ, container); cần camera xoay quanh",
+      "avoid": "Vật chỉ cần thuỷ tinh/chất lỏng (dùng GlassShell); asset chưa có thẻ nguồn trong library-assets/3d",
+      "layers": [
+        "surface",
+        "subject"
+      ],
+      "cost": "~2 giây/khung",
+      "demo": "ExampleGltf3D",
+      "combos": [
+        "applyStyle",
+        "LightFromSetup",
+        "ContactShadow3D",
+        "StudioEnv"
+      ],
+      "group": "R5"
+    },
+    {
+      "name": "applyStyle",
+      "path": "src/stage3d",
+      "does": "Đổi vật liệu của asset GLTF sang toon (đổ bóng bậc thang + viền), clay, flat theo bảng màu phim, hoặc giữ PBR và chỉnh tông",
+      "fits": "Cho asset scan/PBR hợp với nền SVG minh hoạ",
+      "avoid": "Muốn giữ nguyên ảnh thật (dùng style original)",
+      "layers": [
+        "surface"
+      ],
+      "cost": "~2 giây/khung",
+      "demo": "ExampleGltf3D",
+      "combos": [
+        "GltfAsset"
+      ],
+      "group": "R5"
+    },
+    {
+      "name": "LightFromSetup",
+      "path": "src/stage3d",
+      "does": "Dựng key/fill/rim 3D từ LightSetup của cảnh (cùng nguồn với Grade/KeyGlow)",
+      "fits": "Asset 3D đặt cạnh lớp SVG, cần khớp hướng và màu sáng",
+      "avoid": "Cảnh toàn SVG không có vật 3D",
+      "layers": [
+        "light"
+      ],
+      "cost": "rẻ",
+      "demo": "ExampleGltf3D",
+      "combos": [
+        "GltfAsset",
+        "StudioEnv"
+      ],
+      "group": "R5"
+    },
+    {
+      "name": "ContactShadow3D",
+      "path": "src/stage3d",
+      "does": "Bóng tiếp xúc mềm dưới vật 3D, thay shadow map",
+      "fits": "Vật 3D đặt trên mặt bàn/nền để không bị nổi",
+      "avoid": "Cần bóng đổ dài theo hướng sáng",
+      "layers": [
+        "light"
+      ],
+      "cost": "rẻ",
+      "demo": "ExampleGltf3D",
+      "combos": [
+        "GltfAsset"
+      ],
+      "group": "R5"
+    },
+    {
+      "name": "fitObject",
+      "path": "src/stage3d",
+      "does": "Chuẩn hoá kích thước và gốc toạ độ (đáy hoặc tâm) của object 3D bất kỳ",
+      "fits": "Mọi asset ngoài trước khi đặt vào cảnh",
+      "avoid": "",
+      "layers": [
+        "surface"
+      ],
+      "cost": "rẻ",
+      "demo": "ExampleGltf3D",
+      "combos": [
+        "GltfAsset"
+      ],
+      "group": "R5"
+    },
+    {
+      "name": "asset3d.py",
+      "path": "tools",
+      "does": "Tìm, tải (Poly Haven CC0), đăng ký asset 3D, kiểm giấy phép; ghi asset.json và rights.json",
+      "fits": "Cần prop 3D có sẵn thay vì dựng tay",
+      "avoid": "Nguồn giấy phép không rõ hoặc NC/ND",
+      "layers": [
+        "source"
+      ],
+      "cost": "vài giây",
+      "demo": "ExampleGltf3D",
+      "combos": [
+        "GltfAsset"
+      ],
+      "group": "R5"
+    }
+  ]
+}

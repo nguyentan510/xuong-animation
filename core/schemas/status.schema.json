@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xuong-animation.local/schemas/status.schema.json",
+  "title": "Production status",
+  "description": "status.json: trạng thái gate, shot, nhật ký, metrics. Owner: showrunner.",
+  "type": "object",
+  "required": [
+    "film",
+    "phase",
+    "gates",
+    "shots",
+    "log"
+  ],
+  "properties": {
+    "film": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "phase": {
+      "enum": [
+        1,
+        2,
+        3
+      ]
+    },
+    "gates": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "owner",
+          "state",
+          "attempts",
+          "max_attempts",
+          "artifacts"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "G0",
+              "G1",
+              "G2",
+              "G2.5",
+              "G3",
+              "G4",
+              "G5",
+              "G6"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "owner": {
+            "enum": [
+              "showrunner",
+              "research-script",
+              "art-director",
+              "voice",
+              "scene-motion",
+              "sound-post",
+              "story-editor",
+              "editor",
+              "asset-librarian",
+              "qa"
+            ]
+          },
+          "approver": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "pending",
+              "in_progress",
+              "in_review",
+              "approved",
+              "rework"
+            ]
+          },
+          "attempts": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "max_attempts": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "artifacts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "approved_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "shots": {
+      "type": "object",
+      "patternProperties": {
+        "^SH[0-9]{2,3}$": {
+          "type": "object",
+          "properties": {
+            "script": {
+              "enum": [
+                "todo",
+                "doing",
+                "done",
+                "blocked"
+              ]
+            },
+            "art": {
+              "enum": [
+                "todo",
+                "doing",
+                "done",
+                "blocked"
+              ]
+            },
+            "voice": {
+              "enum": [
+                "todo",
+                "doing",
+                "done",
+                "blocked"
+              ]
+            },
+            "scene": {
+              "enum": [
+                "todo",
+                "doing",
+                "done",
+                "blocked"
+              ]
+            },
+            "post": {
+              "enum": [
+                "todo",
+                "doing",
+                "done",
+                "blocked"
+              ]
+            },
+            "qa": {
+              "enum": [
+                "todo",
+                "doing",
+                "done",
+                "blocked"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "at",
+          "role",
+          "event"
+        ],
+        "properties": {
+          "at": {
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "showrunner",
+              "research-script",
+              "art-director",
+              "voice",
+              "scene-motion",
+              "sound-post",
+              "story-editor",
+              "editor",
+              "asset-librarian",
+              "qa",
+              "user"
+            ]
+          },
+          "event": {
+            "type": "string"
+          },
+          "ref": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "gate_attempts": {
+          "type": "object"
+        },
+        "qa_issues_by_owner": {
+          "type": "object"
+        },
+        "issues_found_by_user": {
+          "type": "integer"
+        },
+        "out_of_gate_changes": {
+          "type": "integer"
+        },
+        "viewer_score": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "viewer_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "duration_s": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "rubric_avg": {
+          "type": "object",
+          "description": "Điểm rubric trung bình 0–3: {\"overall\":x, \"layers\":{lớp:x}, \"content\":x}"
+        },
+        "tool_usage": {
+          "type": "object",
+          "description": "Số shot dùng mỗi nhóm R1–R11, sinh bởi tools/studio_check.py từ shots.json",
+          "propertyNames": {
+            "pattern": "^R[0-9]+$"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "qa_auto": {
+          "type": "object",
+          "description": "Kết quả lần chạy tools/studio_check.py gần nhất"
+        }
+      },
+      "additionalProperties": false
+    },
+    "workflow": {
+      "enum": [
+        1,
+        2
+      ],
+      "description": "1 = 6 gate G1–G6 (phim cũ). 2 = đủ 8 gate gồm G0 Concept và G2.5 Animatic (bắt buộc từ phim 2)"
+    },
+    "toolkit_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Phiên bản toolkit khoá khi bắt đầu phim (toolkit/CHANGELOG.md)"
+    }
+  },
+  "additionalProperties": false
+}

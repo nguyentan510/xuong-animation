@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xuong-animation.local/schemas/assets.schema.json",
+  "title": "Asset manifest",
+  "description": "assets.json: mọi asset dùng trong phim. Owner: art-director.",
+  "type": "object",
+  "required": [
+    "film",
+    "version",
+    "assets"
+  ],
+  "properties": {
+    "film": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "path",
+          "source",
+          "approved"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "type": {
+            "type": "string",
+            "description": "Loại asset, mở. Thường dùng: svg, component, image, model3d, character, location, audio, font. 'character' được validate đối chiếu với cast"
+          },
+          "path": {
+            "type": "string",
+            "description": "Đường dẫn tương đối từ thư mục remotion/"
+          },
+          "source": {
+            "type": "string",
+            "description": "Nguồn gốc: code, photo, licensed, ai-generated, recorded…; ngoài 'code' phải ghi license; ảnh thật ghi thêm credit"
+          },
+          "license": {
+            "type": "string"
+          },
+          "approved": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "layer": {
+            "type": "string",
+            "description": "Lớp mặc định của asset (gợi ý theo codex/)"
+          },
+          "setting": {
+            "type": "string",
+            "description": "Bối cảnh asset thuộc về (location ID)"
+          },
+          "credit": {
+            "type": "string",
+            "description": "Ghi công tác giả/nguồn hiện trên màn hình; bắt buộc với ảnh thật (source 'photo', 'licensed')"
+          },
+          "contract": {
+            "type": "boolean",
+            "description": "true nếu asset theo Asset Contract (core/10_asset-contract.md): nhận state, progress, light, detail, seed"
+          },
+          "states": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Danh sách state asset hỗ trợ; scene-motion chỉ được gọi các state này trong cues"
+          },
+          "reuse_of": {
+            "type": "string",
+            "description": "ID asset trong thư viện chung (toolkit/library-assets/) mà asset này dùng lại"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

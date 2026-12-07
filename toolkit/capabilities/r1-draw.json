@@ -1,0 +1,75 @@
+{
+  "group": "R1",
+  "title": "Draw",
+  "capability": "Tạo hình: path, khối, nét, chất liệu, texture",
+  "tools": [
+    {
+      "name": "RoughShape",
+      "path": "src/library",
+      "does": "Vẽ hình/đường bằng roughjs: nét tay, seed cố định nên mỗi lần render ra cùng một nét",
+      "fits": "Phim phong cách vẽ tay; lớp chú thích trên phim vector (khoanh, gạch chân, mũi tên chỉ chi tiết, sơ đồ phác)",
+      "avoid": "Làm nền chính của cảnh cần chất liệu thật (kim loại, thuỷ tinh)",
+      "layers": [
+        "surface"
+      ],
+      "cost": "thấp",
+      "demo": "Gallery",
+      "combos": [
+        "DrawPath",
+        "PaperTexture"
+      ],
+      "group": "R1"
+    },
+    {
+      "name": "DrawPath",
+      "path": "src/library",
+      "does": "Vẽ dần nét theo path (evolvePath), tham số tiến độ",
+      "fits": "Nhấn chi tiết đang được nói tới, vẽ đường đi/sơ đồ",
+      "avoid": "Path quá dài hoặc phức tạp làm render chậm",
+      "layers": [
+        "surface",
+        "motion-camera"
+      ],
+      "cost": "thấp",
+      "demo": "Gallery",
+      "combos": [
+        "RoughShape"
+      ],
+      "group": "R1"
+    },
+    {
+      "name": "PaperTexture",
+      "path": "src/library",
+      "does": "Texture giấy, vignette, hạt",
+      "fits": "Phim phong cách giấy/sketch",
+      "avoid": "Phim cần nền sạch, hiện đại",
+      "layers": [
+        "surface"
+      ],
+      "cost": "thấp",
+      "demo": "Gallery",
+      "combos": [
+        "RoughShape"
+      ],
+      "group": "R1"
+    },
+    {
+      "name": "MaterialDefs",
+      "path": "src/stage",
+      "does": "Bộ gradient/filter chất liệu SVG dùng chung (cel shading, kim loại, gốm)",
+      "fits": "Cần chất liệu nhất quán trong nhiều cảnh",
+      "avoid": "Phim phẳng 2D không đổ khối",
+      "layers": [
+        "surface",
+        "light"
+      ],
+      "cost": "thấp",
+      "demo": "ExampleCafe",
+      "combos": [
+        "LightSetup",
+        "ContactShadow"
+      ],
+      "group": "R1"
+    }
+  ]
+}

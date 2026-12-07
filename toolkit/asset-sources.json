@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "note": "Danh mục nguồn asset 3D được phép. Luật chi tiết: core/11_3d-asset-pipeline.md. Giấy phép ngoài allowed_licenses thì không dùng.",
+  "allowed_licenses": ["CC0-1.0", "CC-BY-4.0"],
+  "forbidden_notes": ["CC-BY-NC", "CC-BY-ND", "Editorial", "Royalty-free có điều khoản cấm redistribute trong sản phẩm", "Model trích từ phim, game, thương hiệu"],
+  "sources": [
+    {
+      "id": "polyhaven",
+      "name": "Poly Haven",
+      "url": "https://polyhaven.com/models",
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "auto_fetch": true,
+      "api": "https://api.polyhaven.com",
+      "best_for": "Prop thật chụp scan (đồ ăn, đồ gỗ, container), texture PBR đẹp, kích thước thật theo mét"
+    },
+    {
+      "id": "kenney",
+      "name": "Kenney",
+      "url": "https://kenney.nl/assets",
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "auto_fetch": false,
+      "best_for": "Bộ low-poly đồng bộ phong cách (Food Kit, Furniture Kit, City Kit), hợp vật liệu toon. Tải tay rồi `asset3d.py register`"
+    },
+    {
+      "id": "quaternius",
+      "name": "Quaternius",
+      "url": "https://quaternius.com",
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "auto_fetch": false,
+      "best_for": "Nhân vật, cây, xe low-poly. Kiểm giấy phép từng gói trước khi đăng ký"
+    },
+    {
+      "id": "khronos-samples",
+      "name": "Khronos glTF Sample Assets",
+      "url": "https://github.com/KhronosGroup/glTF-Sample-Assets",
+      "license": "theo từng model",
+      "attribution_required": true,
+      "auto_fetch": false,
+      "best_for": "Chỉ để thử bộ nạp. Mỗi model có giấy phép riêng, nhiều cái CC-BY: không dùng vào phim nếu chưa ghi credit"
+    },
+    {
+      "id": "sketchfab-cc",
+      "name": "Sketchfab (lọc CC0/CC-BY)",
+      "url": "https://sketchfab.com/features/free-3d-models",
+      "license": "theo từng model",
+      "attribution_required": true,
+      "auto_fetch": false,
+      "best_for": "Mô hình đặc thù Việt Nam khó tìm. Chỉ CC0 hoặc CC-BY; CC-BY bắt buộc ghi tác giả trên màn hình"
+    }
+  ]
+}

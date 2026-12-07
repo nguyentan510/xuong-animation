@@ -1,0 +1,106 @@
+{
+  "group": "R7",
+  "title": "Motion",
+  "capability": "Máy quay, vẽ dần nét, biến hình, rung, easing",
+  "tools": [
+    {
+      "name": "Camera2D",
+      "path": "src/library",
+      "does": "Máy quay 2D nội suy theo khoá (pan, zoom)",
+      "fits": "Chuyển ý, lấy nét chi tiết",
+      "avoid": "Cảnh tĩnh có chữ",
+      "layers": [
+        "motion-camera"
+      ],
+      "cost": "thấp",
+      "demo": "Gallery",
+      "combos": [
+        "Parallax",
+        "cameraAt"
+      ],
+      "group": "R7"
+    },
+    {
+      "name": "Parallax",
+      "path": "src/library",
+      "does": "Dịch lớp theo độ sâu khi camera chuyển",
+      "fits": "Cảnh nhiều lớp",
+      "avoid": null,
+      "layers": [
+        "space",
+        "motion-camera"
+      ],
+      "cost": "thấp",
+      "demo": "ToolboxDemo",
+      "combos": [
+        "Camera2D"
+      ],
+      "group": "R7"
+    },
+    {
+      "name": "MorphShape",
+      "path": "src/library",
+      "does": "Biến hình giữa hai path (flubber)",
+      "fits": "Chuyển một vật thành vật khác",
+      "avoid": "Hai hình quá khác nhau",
+      "layers": [
+        "motion-camera"
+      ],
+      "cost": "thấp",
+      "demo": "Gallery",
+      "combos": [
+        "DrawPath"
+      ],
+      "group": "R7"
+    },
+    {
+      "name": "KineticText",
+      "path": "src/library",
+      "does": "Chữ chuyển động theo biến thể (title, nhấn từ)",
+      "fits": "Tiêu đề, nhấn từ khoá",
+      "avoid": "Dùng thay phụ đề",
+      "layers": [
+        "typography",
+        "motion-camera"
+      ],
+      "cost": "thấp",
+      "demo": "Gallery",
+      "combos": [
+        "HookTitle"
+      ],
+      "group": "R7"
+    },
+    {
+      "name": "shakeOffset",
+      "path": "src/library",
+      "does": "Độ lệch rung theo frame",
+      "fits": "Va chạm, nhấn mạnh",
+      "avoid": "Cảnh yên tĩnh",
+      "layers": [
+        "motion-camera"
+      ],
+      "cost": "thấp",
+      "demo": "ToolboxDemo",
+      "combos": [
+        "Camera2D"
+      ],
+      "group": "R7"
+    },
+    {
+      "name": "ParallaxLayer",
+      "group": "R7",
+      "path": "src/library",
+      "does": "Một lớp của Parallax: depth 0 = đứng yên, 1 = theo máy quay; blur cho tiền cảnh",
+      "fits": "Tạo độ sâu khi camera dịch",
+      "avoid": null,
+      "layers": [
+        "space"
+      ],
+      "cost": "thấp",
+      "demo": "ToolboxDemo",
+      "combos": [
+        "Parallax"
+      ]
+    }
+  ]
+}

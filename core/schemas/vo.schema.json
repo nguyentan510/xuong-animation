@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xuong-animation.local/schemas/vo.schema.json",
+  "title": "VO durations",
+  "description": "vo.json: line ID → số frame của file wav. Owner: voice (sinh tự động).",
+  "type": "object",
+  "minProperties": 1,
+  "patternProperties": {
+    "^[0-9]{2}[a-z]?$": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "^_": {}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xuong-animation.local/schemas/qa-report.schema.json",
+  "title": "QA report",
+  "description": "qa/qa-report-<n>.json. Owner: qa. Điều kiện trước G5 và G6.",
+  "type": "object",
+  "required": [
+    "film",
+    "report",
+    "scope",
+    "created_at",
+    "checks",
+    "issues",
+    "verdict"
+  ],
+  "properties": {
+    "film": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "report": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "scope": {
+      "enum": [
+        "animatic",
+        "script",
+        "opening-scene",
+        "preview",
+        "final"
+      ]
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "checks": {
+      "type": "object",
+      "properties": {
+        "validate": {
+          "enum": [
+            "pass",
+            "fail",
+            "skip"
+          ]
+        },
+        "tsc": {
+          "enum": [
+            "pass",
+            "fail",
+            "skip"
+          ]
+        },
+        "eslint": {
+          "enum": [
+            "pass",
+            "fail",
+            "skip"
+          ]
+        },
+        "contact_sheet": {
+          "enum": [
+            "pass",
+            "fail",
+            "skip"
+          ]
+        },
+        "peak_db": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "duration_s": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "capabilities": {
+          "enum": [
+            "pass",
+            "fail",
+            "skip"
+          ]
+        },
+        "loudness_lufs": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "karaoke_drift_max_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Lệch lớn nhất giữa mốc đầu/cuối từng câu trong words.json và đầu/cuối tiếng nói thật trong wav (bỏ phần lặng), giây; ngưỡng < 0,2"
+        },
+        "rubric_missing_shots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Shot chưa có mục rubric"
+        },
+        "tool_usage": {
+          "type": "object",
+          "description": "Số shot dùng mỗi nhóm R1–R11"
+        },
+        "frame_integrity": {
+          "enum": [
+            "pass",
+            "fail",
+            "skip"
+          ]
+        },
+        "bad_frames": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Số khung nghi lỗi (nhấp nháy, khung lặp) do tools/check_frames.py phát hiện; phải bằng 0"
+        }
+      },
+      "additionalProperties": false
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "severity",
+          "owner",
+          "description",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^QA-[0-9]{3}$"
+          },
+          "shot": {
+            "type": "string",
+            "pattern": "^SH[0-9]{2,3}$"
+          },
+          "scene": {
+            "type": "string",
+            "pattern": "^S[0-9]+-[A-Za-z0-9]+$"
+          },
+          "time_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "category": {
+            "type": "string",
+            "description": "Tên lớp trong codex (intent, narrative, information, space, light…) hoặc 'tech'"
+          },
+          "severity": {
+            "enum": [
+              "blocker",
+              "major",
+              "minor"
+            ]
+          },
+          "owner": {
+            "enum": [
+              "showrunner",
+              "research-script",
+              "art-director",
+              "voice",
+              "scene-motion",
+              "sound-post",
+              "story-editor",
+              "editor",
+              "asset-librarian",
+              "qa"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 5
+          },
+          "status": {
+            "enum": [
+              "open",
+              "fixed",
+              "wontfix"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "verdict": {
+      "enum": [
+        "pass",
+        "fail"
+      ]
+    },
+    "rubric": {
+      "type": "array",
+      "description": "Chấm theo intent: mỗi lớp của mỗi shot 0–3 điểm kèm lý do (core/07_qa-rubric.md)",
+      "items": {
+        "type": "object",
+        "required": [
+          "shot",
+          "layer",
+          "score",
+          "note"
+        ],
+        "properties": {
+          "shot": {
+            "type": "string",
+            "pattern": "^SH[0-9]{2,3}$"
+          },
+          "layer": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "note": {
+            "type": "string",
+            "minLength": 3
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "content_rubric": {
+      "type": "array",
+      "description": "Rubric nội dung 0–3 cho toàn phim hoặc từng chương: hook, clear, new, memorable, retellable (core/07_qa-rubric.md, mục Rubric nội dung). Chấm bởi story-editor ở G2 (trên kịch bản) và qa ở G6 (trên phim)",
+      "items": {
+        "type": "object",
+        "required": [
+          "criterion",
+          "score",
+          "note"
+        ],
+        "properties": {
+          "criterion": {
+            "enum": [
+              "hook",
+              "clear",
+              "new",
+              "memorable",
+              "retellable"
+            ]
+          },
+          "score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "note": {
+            "type": "string",
+            "minLength": 3
+          },
+          "stage": {
+            "enum": [
+              "script",
+              "film"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

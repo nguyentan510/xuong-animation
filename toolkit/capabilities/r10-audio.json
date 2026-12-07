@@ -1,0 +1,40 @@
+{
+  "group": "R10",
+  "title": "Audio",
+  "capability": "Giọng, nhạc, SFX, mix",
+  "tools": [
+    {
+      "name": "VoTrack",
+      "path": "src/kit",
+      "does": "Phát mọi câu lời dẫn của một cảnh theo plan (mỗi câu một <Vo> tại mốc scenePlan)",
+      "fits": "Mọi phim",
+      "avoid": null,
+      "layers": [
+        "sound",
+        "rhythm"
+      ],
+      "cost": "thấp",
+      "demo": "Scene-S1",
+      "combos": [
+        "Vo"
+      ],
+      "group": "R10"
+    },
+    {
+      "name": "Sfx",
+      "path": "src/kit",
+      "does": "Hiệu ứng âm thanh theo [tên file, frame, âm lượng]",
+      "fits": "Gắn vào mốc cue, không gắn tay riêng lẻ",
+      "avoid": "Âm lượng > 0,35 chồng lên lời",
+      "layers": [
+        "sound"
+      ],
+      "cost": "thấp",
+      "demo": "Scene-S1",
+      "combos": [
+        "gen_sfx.py"
+      ],
+      "group": "R10"
+    }
+  ]
+}

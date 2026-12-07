@@ -1,0 +1,371 @@
+{
+  "version": 1,
+  "updated": "2026-12-07",
+  "films": [
+    "van-hoa-ca-phe-sai-gon"
+  ],
+  "levels": {
+    "M01.C1": {
+      "level": 2,
+      "evidence": "Phim cà phê: G1–G5 approved, G6 in_review"
+    },
+    "M01.C2": {
+      "level": 2,
+      "evidence": "CR câu 05b trong status.json.log"
+    },
+    "M01.C3": {
+      "level": 1,
+      "evidence": "gate_attempts rỗng, viewer_score null"
+    },
+    "M02.C1": {
+      "level": 2,
+      "evidence": "schema + phim cà phê 0 lỗi"
+    },
+    "M02.C2": {
+      "level": 2,
+      "evidence": "validate.py 0 lỗi"
+    },
+    "M02.C3": {
+      "level": 1,
+      "evidence": "7 lớp ngoài Codex"
+    },
+    "M02.C4": {
+      "level": 0,
+      "evidence": "chưa có"
+    },
+    "M03.C1": {
+      "level": 2,
+      "evidence": "core/agents/"
+    },
+    "M03.C2": {
+      "level": 2,
+      "evidence": "skill xuong-animation"
+    },
+    "M03.C3": {
+      "level": 0,
+      "evidence": "roadmap bước 7"
+    },
+    "M04.C1": {
+      "level": 2,
+      "evidence": "codex/01–12"
+    },
+    "M04.C2": {
+      "level": 2,
+      "evidence": "06_surface.md"
+    },
+    "M04.C3": {
+      "level": 2,
+      "evidence": "roadmap bước 2"
+    },
+    "M04.C4": {
+      "level": 0,
+      "evidence": "roadmap bước 5"
+    },
+    "M05.C1": {
+      "level": 2,
+      "evidence": "4 gói"
+    },
+    "M05.C2": {
+      "level": 1,
+      "evidence": "mới culture-heritage"
+    },
+    "M05.C3": {
+      "level": 2,
+      "evidence": "culture-heritage 6 bài học"
+    },
+    "M06.C1": {
+      "level": 2,
+      "evidence": "phim hầm đường bộ"
+    },
+    "M06.C2": {
+      "level": 1,
+      "evidence": "template, chưa có series"
+    },
+    "M07.C1": {
+      "level": 2,
+      "evidence": "6 nguồn, 5 flag duyệt ở G2"
+    },
+    "M07.C2": {
+      "level": 2,
+      "evidence": "14 shot"
+    },
+    "M07.C3": {
+      "level": 2,
+      "evidence": "nhãn Lời kể"
+    },
+    "M08.C1": {
+      "level": 2,
+      "evidence": "hướng A, B, C"
+    },
+    "M08.C2": {
+      "level": 2,
+      "evidence": "style-guide.md"
+    },
+    "M08.C3": {
+      "level": 2,
+      "evidence": "directions.md"
+    },
+    "M08.C4": {
+      "level": 1,
+      "evidence": "chưa có art/ref/"
+    },
+    "M09.C1": {
+      "level": 2,
+      "evidence": "rubric space 3 ở SH01, SH10, SH13"
+    },
+    "M09.C2": {
+      "level": 2,
+      "evidence": "rubric SH11 3"
+    },
+    "M09.C3": {
+      "level": 2,
+      "evidence": "QA-005, QA-006 fixed trong qa-report-2.json; không còn issue subject mở"
+    },
+    "M09.C4": {
+      "level": 2,
+      "evidence": "public/bake/"
+    },
+    "M10.C1": {
+      "level": 1,
+      "evidence": "src/stage3d"
+    },
+    "M10.C2": {
+      "level": 1,
+      "evidence": "demo ly 'thật' hơn nền"
+    },
+    "M10.C3": {
+      "level": 0,
+      "evidence": "mới demo"
+    },
+    "M10.C4": {
+      "level": 1,
+      "evidence": "~2 giây/khung"
+    },
+    "M11.C1": {
+      "level": 1,
+      "evidence": "chỉ trong cafe-scene"
+    },
+    "M11.C2": {
+      "level": 0,
+      "evidence": "chưa"
+    },
+    "M11.C3": {
+      "level": 0,
+      "evidence": "phim cà phê không dùng rig"
+    },
+    "M12.C1": {
+      "level": 2,
+      "evidence": "scenePlan, timeline.py"
+    },
+    "M12.C2": {
+      "level": 2,
+      "evidence": "src/library"
+    },
+    "M12.C3": {
+      "level": 2,
+      "evidence": "rubric SH13, SH14 3"
+    },
+    "M12.C4": {
+      "level": 2,
+      "evidence": "tsc, eslint pass"
+    },
+    "M13.C1": {
+      "level": 2,
+      "evidence": "chữ khoá ≥ 84 px"
+    },
+    "M13.C2": {
+      "level": 2,
+      "evidence": "words.json"
+    },
+    "M13.C3": {
+      "level": 2,
+      "evidence": "studio_check.py đo lệch karaoke trên phim cà phê: 0,11 s < 0,2 s (qa/auto-check.json)"
+    },
+    "M13.C4": {
+      "level": 2,
+      "evidence": "contact sheet"
+    },
+    "M14.C1": {
+      "level": 2,
+      "evidence": "Hải Đăng seed 0"
+    },
+    "M14.C2": {
+      "level": 2,
+      "evidence": "check_pronunciation.py"
+    },
+    "M14.C3": {
+      "level": 0,
+      "evidence": "đã đổi câu 05b"
+    },
+    "M14.C4": {
+      "level": 1,
+      "evidence": "3,9 so với 3,0"
+    },
+    "M15.C1": {
+      "level": 2,
+      "evidence": "gen_music.py đọc scenes.json"
+    },
+    "M15.C2": {
+      "level": 2,
+      "evidence": "51 tiếng"
+    },
+    "M15.C3": {
+      "level": 1,
+      "evidence": "QA-001"
+    },
+    "M15.C4": {
+      "level": 0,
+      "evidence": "chưa"
+    },
+    "M25.C1": {
+      "level": 1,
+      "evidence": "47 thẻ R1–R11, build_capabilities.py 0 lỗi, demo thật 47/47; chưa dùng trong phim thật"
+    },
+    "M25.C2": {
+      "level": 1,
+      "evidence": "shots.schema có tools+why; validate.py kiểm tên và nhóm; chưa có phim dùng"
+    },
+    "M25.C3": {
+      "level": 1,
+      "evidence": "shots.schema có cues; validate.py kiểm câu/từ trong words.json; chưa có phim dùng"
+    },
+    "M25.C4": {
+      "level": 1,
+      "evidence": "core/agents/09_editor.md; chưa có phim chạy bước editor riêng"
+    },
+    "M25.C5": {
+      "level": 1,
+      "evidence": "studio_check.py ghi metrics.tool_usage; chưa có phim ghi tools"
+    },
+    "M16.C1": {
+      "level": 2,
+      "evidence": "đều pass"
+    },
+    "M16.C2": {
+      "level": 2,
+      "evidence": "contact-sheet.png"
+    },
+    "M16.C3": {
+      "level": 2,
+      "evidence": "studio_check.py --into-report ghi checks vào qa/qa-report-2.json của phim cà phê"
+    },
+    "M17.C1": {
+      "level": 1,
+      "evidence": "16 mục cho 14 shot, thiếu SH05 và SH08"
+    },
+    "M17.C2": {
+      "level": 2,
+      "evidence": "issues_found_by_user = 0"
+    },
+    "M17.C3": {
+      "level": 0,
+      "evidence": "chưa có"
+    },
+    "M18.C1": {
+      "level": 1,
+      "evidence": "G0 trong core/02_workflow.md + concept.schema.json + templates/film/concept.json; chưa phim nào đi qua G0"
+    },
+    "M18.C2": {
+      "level": 1,
+      "evidence": "concept.schema.json yêu cầu 2–3 hook và chosen_hook; chưa phim nào dùng"
+    },
+    "M18.C3": {
+      "level": 2,
+      "evidence": "brief.json"
+    },
+    "M19.C1": {
+      "level": 2,
+      "evidence": "codex/02_narrative.md"
+    },
+    "M19.C2": {
+      "level": 1,
+      "evidence": "core/07_qa-rubric.md mục Rubric nội dung + qa-report.content_rubric; chưa chấm phim nào"
+    },
+    "M19.C3": {
+      "level": 1,
+      "evidence": "core/agents/08_story-editor.md + checklist G2 ở codex/02_narrative.md; chưa phim nào table read"
+    },
+    "M20.C1": {
+      "level": 1,
+      "evidence": "G2.5 trong core/02_workflow.md và schema status; chưa phim nào đi qua"
+    },
+    "M20.C2": {
+      "level": 1,
+      "evidence": "placeholder_vo.py"
+    },
+    "M21.C1": {
+      "level": 1,
+      "evidence": "chưa làm"
+    },
+    "M21.C2": {
+      "level": 2,
+      "evidence": "phụ đề, chữ khoá"
+    },
+    "M21.C3": {
+      "level": 1,
+      "evidence": "HookTitle, chưa có tiêu chí"
+    },
+    "M21.C4": {
+      "level": 1,
+      "evidence": "giới hạn nhấp nháy, chưa tương phản"
+    },
+    "M22.C1": {
+      "level": 1,
+      "evidence": "toolkit/library-assets + index.json (3 asset); used_in rỗng, chưa phim nào dùng lại"
+    },
+    "M22.C2": {
+      "level": 0,
+      "evidence": "chưa"
+    },
+    "M22.C3": {
+      "level": 1,
+      "evidence": "assets.schema có source, license"
+    },
+    "M22.C4": {
+      "level": 1,
+      "evidence": "AssetProps trong src/kit/asset-contract.ts; 3 asset thư viện theo contract; phim cà phê vẫn dùng asset riêng"
+    },
+    "M23.C1": {
+      "level": 1,
+      "evidence": "toolkit/CHANGELOG.md + VERSION 2.0.0"
+    },
+    "M23.C2": {
+      "level": 1,
+      "evidence": "tools/golden_frames.py + 5 khung gốc, render lại lệch 0,000; bắt được thay đổi nền (lệch 8,06); chưa gắn vào quy trình phim"
+    },
+    "M23.C3": {
+      "level": 2,
+      "evidence": "studio_check.py chạy một lệnh trên phim cà phê, tìm ra lỗi thật (rubric thiếu SH05, SH08)"
+    },
+    "M24.C1": {
+      "level": 2,
+      "evidence": "SourceLine"
+    },
+    "M24.C2": {
+      "level": 1,
+      "evidence": "schema có ai-generated"
+    },
+    "M24.C3": {
+      "level": 2,
+      "evidence": "Lessons"
+    }
+  },
+  "history": [
+    {
+      "date": "2026-12-07",
+      "label": "Cuối GĐ0 (chờ duyệt G6 phim cà phê)",
+      "films": [
+        "van-hoa-ca-phe-sai-gon"
+      ],
+      "system": 4.65,
+      "tiers": {
+        "A": 4.72,
+        "B": 5.19,
+        "C": 4.78,
+        "D": 5.0,
+        "E": 4.1,
+        "F": 4.17
+      }
+    }
+  ]
+}

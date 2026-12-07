@@ -1,0 +1,20 @@
+{
+  "film": "film-slug",
+  "version": 1,
+  "question": "Một câu hỏi duy nhất phim trả lời?",
+  "why_watch": "Vì sao người xem muốn xem (một câu cụ thể).",
+  "hooks": [
+    {
+      "id": "H1",
+      "text": "Hook 1 câu, đọc được trong 3 giây",
+      "angle": "Góc tiếp cận thứ nhất"
+    },
+    {
+      "id": "H2",
+      "text": "Hook 1 câu khác về cách nghĩ",
+      "angle": "Góc tiếp cận thứ hai, khác cách nghĩ"
+    }
+  ],
+  "chosen_hook": "H1",
+  "novelty": "Điểm mới so với phim cũ cùng lĩnh vực hoặc tập trước trong series."
+}

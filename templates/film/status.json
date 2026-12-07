@@ -1,0 +1,166 @@
+{
+  "film": "film-slug",
+  "phase": 1,
+  "gates": [
+    {
+      "id": "G0",
+      "name": "Concept",
+      "owner": "showrunner",
+      "approver": "user",
+      "state": "pending",
+      "attempts": 0,
+      "max_attempts": 2,
+      "artifacts": [],
+      "approved_at": null,
+      "note": ""
+    },
+    {
+      "id": "G1",
+      "name": "Brief",
+      "owner": "showrunner",
+      "approver": "user",
+      "state": "pending",
+      "attempts": 0,
+      "max_attempts": 2,
+      "artifacts": [],
+      "approved_at": null,
+      "note": ""
+    },
+    {
+      "id": "G2",
+      "name": "Script",
+      "owner": "research-script",
+      "approver": "user",
+      "state": "pending",
+      "attempts": 0,
+      "max_attempts": 2,
+      "artifacts": [],
+      "approved_at": null,
+      "note": ""
+    },
+    {
+      "id": "G2.5",
+      "name": "Animatic",
+      "owner": "scene-motion",
+      "approver": "user",
+      "state": "pending",
+      "attempts": 0,
+      "max_attempts": 2,
+      "artifacts": [],
+      "approved_at": null,
+      "note": ""
+    },
+    {
+      "id": "G3",
+      "name": "Style frame",
+      "owner": "art-director",
+      "approver": "user",
+      "state": "pending",
+      "attempts": 0,
+      "max_attempts": 2,
+      "artifacts": [],
+      "approved_at": null,
+      "note": ""
+    },
+    {
+      "id": "G4",
+      "name": "Voice casting",
+      "owner": "voice",
+      "approver": "user",
+      "state": "pending",
+      "attempts": 0,
+      "max_attempts": 2,
+      "artifacts": [],
+      "approved_at": null,
+      "note": ""
+    },
+    {
+      "id": "G5",
+      "name": "Opening scene",
+      "owner": "scene-motion",
+      "approver": "user",
+      "state": "pending",
+      "attempts": 0,
+      "max_attempts": 2,
+      "artifacts": [],
+      "approved_at": null,
+      "note": ""
+    },
+    {
+      "id": "G6",
+      "name": "Final cut",
+      "owner": "showrunner",
+      "approver": "user",
+      "state": "pending",
+      "attempts": 0,
+      "max_attempts": 2,
+      "artifacts": [],
+      "approved_at": null,
+      "note": ""
+    }
+  ],
+  "shots": {
+    "SH01": {
+      "script": "todo",
+      "art": "todo",
+      "voice": "todo",
+      "scene": "todo",
+      "post": "todo",
+      "qa": "todo"
+    },
+    "SH02": {
+      "script": "todo",
+      "art": "todo",
+      "voice": "todo",
+      "scene": "todo",
+      "post": "todo",
+      "qa": "todo"
+    },
+    "SH03": {
+      "script": "todo",
+      "art": "todo",
+      "voice": "todo",
+      "scene": "todo",
+      "post": "todo",
+      "qa": "todo"
+    },
+    "SH04": {
+      "script": "todo",
+      "art": "todo",
+      "voice": "todo",
+      "scene": "todo",
+      "post": "todo",
+      "qa": "todo"
+    },
+    "SH05": {
+      "script": "todo",
+      "art": "todo",
+      "voice": "todo",
+      "scene": "todo",
+      "post": "todo",
+      "qa": "todo"
+    },
+    "SH06": {
+      "script": "todo",
+      "art": "todo",
+      "voice": "todo",
+      "scene": "todo",
+      "post": "todo",
+      "qa": "todo"
+    }
+  },
+  "log": [],
+  "metrics": {
+    "gate_attempts": {},
+    "qa_issues_by_owner": {},
+    "issues_found_by_user": 0,
+    "out_of_gate_changes": 0,
+    "viewer_score": null,
+    "viewer_reasons": [],
+    "duration_s": null,
+    "rubric_avg": {},
+    "tool_usage": {}
+  },
+  "workflow": 2,
+  "toolkit_version": "2.0.0"
+}

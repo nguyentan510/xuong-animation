@@ -1,0 +1,40 @@
+{
+  "group": "R9",
+  "title": "Edit",
+  "capability": "Mốc thời gian, cắt, chuyển cảnh, nhịp",
+  "tools": [
+    {
+      "name": "scenePlan",
+      "path": "src/kit",
+      "does": "Tính mốc từng câu trong cảnh từ vo.json + scenes.json",
+      "fits": "Mọi phim: hình bám lời",
+      "avoid": null,
+      "layers": [
+        "rhythm"
+      ],
+      "cost": "thấp",
+      "demo": "Scene-S1",
+      "combos": [
+        "timeline.py"
+      ],
+      "group": "R9"
+    },
+    {
+      "name": "SceneTransition",
+      "path": "src/library",
+      "does": "Chuyển cảnh giữa hai cảnh theo loại",
+      "fits": "Đổi chương, đổi bối cảnh",
+      "avoid": "Cắt giữa lời",
+      "layers": [
+        "rhythm",
+        "motion-camera"
+      ],
+      "cost": "thấp",
+      "demo": "ToolboxDemo",
+      "combos": [
+        "scenePlan"
+      ],
+      "group": "R9"
+    }
+  ]
+}

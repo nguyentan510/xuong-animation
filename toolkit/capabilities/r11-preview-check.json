@@ -1,0 +1,21 @@
+{
+  "group": "R11",
+  "title": "Preview & Check",
+  "capability": "Xem nhanh, chụp khung, contact sheet",
+  "tools": [
+    {
+      "name": "Gallery",
+      "path": "src/dev",
+      "does": "Trang thử thư viện, mở trong Studio, folder Dev",
+      "fits": "Xem công cụ trước khi chọn",
+      "avoid": null,
+      "layers": [],
+      "cost": "thấp",
+      "demo": "Gallery",
+      "combos": [
+        "contact_sheet.sh"
+      ],
+      "group": "R11"
+    }
+  ]
+}

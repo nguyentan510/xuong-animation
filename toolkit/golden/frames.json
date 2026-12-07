@@ -1,0 +1,25 @@
+{
+  "note": "Khung mẫu cho tools/golden_frames.py. Thêm khung khi thêm công cụ có demo. Đổi ảnh gốc chỉ khi thay đổi có chủ đích, ghi vào toolkit/CHANGELOG.md.",
+  "frames": [
+    {
+      "composition": "Gallery",
+      "frame": 60
+    },
+    {
+      "composition": "ToolboxDemo",
+      "frame": 70
+    },
+    {
+      "composition": "ExamplePatterns",
+      "frame": 60
+    },
+    {
+      "composition": "ExampleCafe",
+      "frame": 60
+    },
+    {
+      "composition": "ExampleHero3D",
+      "frame": 60
+    }
+  ]
+}

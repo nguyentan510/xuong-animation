@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xuong-animation.local/schemas/concept.schema.json",
+  "title": "Concept card",
+  "description": "concept.json: phiếu concept trước brief. Owner: showrunner. Gate G0.",
+  "type": "object",
+  "required": [
+    "film",
+    "version",
+    "question",
+    "why_watch",
+    "hooks",
+    "chosen_hook",
+    "novelty"
+  ],
+  "properties": {
+    "film": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "question": {
+      "type": "string",
+      "minLength": 5,
+      "description": "Câu hỏi phim trả lời"
+    },
+    "why_watch": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Vì sao người xem muốn xem"
+    },
+    "hooks": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "angle"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^H[0-9]$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 5,
+            "description": "Hook 1 câu, đọc được trong 3 giây"
+          },
+          "angle": {
+            "type": "string",
+            "description": "Góc tiếp cận: khác nhau về cách nghĩ, không chỉ khác chữ"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "chosen_hook": {
+      "type": "string",
+      "pattern": "^H[0-9]$"
+    },
+    "novelty": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Điểm mới so với phim cũ cùng lĩnh vực hoặc trong series"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "series": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

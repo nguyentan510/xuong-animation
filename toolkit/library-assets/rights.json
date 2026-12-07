@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "note": "Sổ đăng ký nguồn và giấy phép dùng chung. Asset source=code không cần license. Thêm dòng khi asset ngoài code vào thư viện.",
+  "entries": [
+    {
+      "asset": "cafe-hand",
+      "source": "code",
+      "license": null,
+      "credit": null,
+      "films": []
+    },
+    {
+      "asset": "seated-guest",
+      "source": "code",
+      "license": null,
+      "credit": null,
+      "films": []
+    },
+    {
+      "asset": "street-vendor",
+      "source": "code",
+      "license": null,
+      "credit": null,
+      "films": []
+    },
+    {
+      "asset": "croissant",
+      "source": "polyhaven",
+      "license": "CC0-1.0",
+      "credit": "Poly Haven (CC0)",
+      "kind": "3d-model",
+      "source_url": "https://polyhaven.com/a/croissant",
+      "films": [
+        "demo"
+      ]
+    }
+  ]
+}

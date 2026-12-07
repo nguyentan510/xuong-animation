@@ -1,0 +1,57 @@
+{
+  "film": "film-slug",
+  "version": 1,
+  "question": "<Một câu hỏi duy nhất phim trả lời>",
+  "audience": "<Người xem là ai, đang biết gì>",
+  "outcome": "<Sau khi xem, người xem làm được gì>",
+  "platform": [
+    "reels",
+    "tiktok"
+  ],
+  "aspect": "9:16",
+  "duration_s": [
+    60,
+    100
+  ],
+  "voice": {
+    "engine": "vieneu-tts",
+    "name": "Hải Đăng",
+    "seed": 0
+  },
+  "subtitles": false,
+  "characters": false,
+  "constraints": [
+    "<ràng buộc của người đặt hàng>"
+  ],
+  "references": [],
+  "approver": "user",
+  "deadline": null,
+  "look": {},
+  "domain": null,
+  "pace": null,
+  "series": null,
+  "depth": {
+    "promise": "<Một câu: sau phim người xem biết gì mà trước đó chưa biết>",
+    "beats": [
+      {
+        "id": "B1",
+        "title": "<tên nhịp>",
+        "question": "<câu người xem đang nghĩ>",
+        "needs": "<ví dụ / con số / chi tiết cụ thể cần có>",
+        "viewer_check": "<dấu hiệu tự kiểm tra, nếu có>"
+      }
+    ],
+    "misconceptions": [
+      "<niềm tin sai phim sẽ lật>"
+    ],
+    "scope_out": [
+      "<điều cố ý không nói, vì sao>"
+    ],
+    "evidence_plan": [
+      "<loại nguồn cho cụm dữ kiện nào>"
+    ],
+    "success_criteria": [
+      "<cách biết phim đạt>"
+    ]
+  }
+}

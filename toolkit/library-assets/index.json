@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "contract": "AssetProps@1",
+  "assets": [
+    {
+      "id": "cafe-hand",
+      "component": "CafeHand",
+      "path": "toolkit/remotion-template/src/library-assets/CafeHand.tsx",
+      "type": "character",
+      "states": [
+        "grip",
+        "open"
+      ],
+      "source": "code",
+      "origin": "van-hoa-ca-phe-sai-gon (Hand)",
+      "used_in": [],
+      "approved_in": [
+        "van-hoa-ca-phe-sai-gon"
+      ],
+      "license": null
+    },
+    {
+      "id": "seated-guest",
+      "component": "SeatedGuest",
+      "path": "toolkit/remotion-template/src/library-assets/SeatedGuest.tsx",
+      "type": "character",
+      "states": [
+        "sit",
+        "lean-in"
+      ],
+      "source": "code",
+      "origin": "van-hoa-ca-phe-sai-gon (Person)",
+      "used_in": [],
+      "approved_in": [
+        "van-hoa-ca-phe-sai-gon"
+      ],
+      "license": null
+    },
+    {
+      "id": "street-vendor",
+      "component": "StreetVendor",
+      "path": "toolkit/remotion-template/src/library-assets/StreetVendor.tsx",
+      "type": "character",
+      "states": [
+        "crouch",
+        "tend-stove"
+      ],
+      "source": "code",
+      "origin": "van-hoa-ca-phe-sai-gon (Vendor1888)",
+      "used_in": [],
+      "approved_in": [
+        "van-hoa-ca-phe-sai-gon"
+      ],
+      "license": null
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xuong-animation.local/schemas/script.schema.json",
+  "title": "Script lines",
+  "description": "script.json: line ID → câu lời. Owner: research-script.",
+  "type": "object",
+  "minProperties": 1,
+  "patternProperties": {
+    "^[0-9]{2}[a-z]?$": {
+      "type": "string",
+      "minLength": 2
+    },
+    "^_": {}
+  },
+  "additionalProperties": false
+}

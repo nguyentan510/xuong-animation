@@ -1,0 +1,72 @@
+{
+  "group": "R4",
+  "title": "Atmosphere",
+  "capability": "Hơi, bụi, hạt, bokeh",
+  "tools": [
+    {
+      "name": "Steam",
+      "path": "src/stage",
+      "does": "Làn hơi nước uốn theo sin, mờ dần khi lên cao",
+      "fits": "Đồ nóng, nhà bếp",
+      "avoid": "Đồ lạnh",
+      "layers": [
+        "atmosphere"
+      ],
+      "cost": "thấp",
+      "demo": "ExampleCafe",
+      "combos": [
+        "LightRays"
+      ],
+      "group": "R4"
+    },
+    {
+      "name": "DustMotes",
+      "path": "src/stage",
+      "does": "Hạt bụi lơ lửng trong tia nắng, xác định theo seed",
+      "fits": "Có tia sáng xiên",
+      "avoid": "Cảnh sạch tối giản",
+      "layers": [
+        "atmosphere"
+      ],
+      "cost": "thấp",
+      "demo": "ExampleCafe",
+      "combos": [
+        "LightRays"
+      ],
+      "group": "R4"
+    },
+    {
+      "name": "Bokeh",
+      "path": "src/stage",
+      "does": "Đốm sáng tròn mờ ở hậu cảnh, thở nhẹ",
+      "fits": "Cảnh đêm, quán, ánh đèn xa",
+      "avoid": "Cảnh ban ngày gắt",
+      "layers": [
+        "atmosphere"
+      ],
+      "cost": "thấp",
+      "demo": "ExampleCafe",
+      "combos": [
+        "Grade"
+      ],
+      "group": "R4"
+    },
+    {
+      "name": "FilmGrain",
+      "path": "src/stage",
+      "does": "Hạt phim rất nhẹ, đổi mỗi 2 frame",
+      "fits": "Cần chất điện ảnh",
+      "avoid": "Phim phẳng sạch",
+      "layers": [
+        "atmosphere",
+        "surface"
+      ],
+      "cost": "thấp",
+      "demo": "ExampleCafe",
+      "combos": [
+        "Grade"
+      ],
+      "group": "R4"
+    }
+  ]
+}

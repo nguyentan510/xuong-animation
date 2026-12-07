@@ -1,0 +1,23 @@
+{
+  "film": "film-slug",
+  "version": 1,
+  "assets": [
+    {
+      "id": "block-a",
+      "type": "svg",
+      "path": "public/art/block-a.svg",
+      "source": "code",
+      "approved": false,
+      "notes": "Ví dụ: khối A vẽ bằng code",
+      "layer": "subject"
+    },
+    {
+      "id": "block-b",
+      "type": "svg",
+      "path": "public/art/block-b.svg",
+      "source": "code",
+      "approved": false,
+      "layer": "subject"
+    }
+  ]
+}

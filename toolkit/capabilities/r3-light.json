@@ -1,0 +1,111 @@
+{
+  "group": "R3",
+  "title": "Light",
+  "capability": "Nguồn sáng, tông theo giờ và chương, bóng",
+  "tools": [
+    {
+      "name": "LightSetup",
+      "path": "src/stage",
+      "does": "Kiểu dữ liệu ánh sáng của cảnh (hướng, màu, cường độ); EXAMPLE_LIGHTS làm mẫu",
+      "fits": "Mỗi chương một key light riêng, asset nhận chung",
+      "avoid": null,
+      "layers": [
+        "light"
+      ],
+      "cost": "thấp",
+      "demo": "ToolboxDemo",
+      "combos": [
+        "Grade",
+        "KeyGlow",
+        "ContactShadow"
+      ],
+      "group": "R3"
+    },
+    {
+      "name": "KeyGlow",
+      "path": "src/stage",
+      "does": "Vầng sáng mềm của key light (blend screen)",
+      "fits": "Nhấn nguồn sáng chính",
+      "avoid": "Cảnh trung tính cần ánh sáng đều",
+      "layers": [
+        "light"
+      ],
+      "cost": "thấp",
+      "demo": "ExampleCafe",
+      "combos": [
+        "LightSetup",
+        "Grade"
+      ],
+      "group": "R3"
+    },
+    {
+      "name": "LightRays",
+      "path": "src/stage",
+      "does": "Tia sáng toả từ nguồn, rung nhẹ",
+      "fits": "Không khí có bụi, cửa sổ, nắng xiên",
+      "avoid": "Cảnh trong sạch, tối giản",
+      "layers": [
+        "light",
+        "atmosphere"
+      ],
+      "cost": "thấp",
+      "demo": "ExampleCafe",
+      "combos": [
+        "DustMotes",
+        "KeyGlow"
+      ],
+      "group": "R3"
+    },
+    {
+      "name": "Grade",
+      "path": "src/stage",
+      "does": "Grade màu toàn cảnh (soft-light), vignette, tối góc",
+      "fits": "Khoá tông cho cả chương",
+      "avoid": null,
+      "layers": [
+        "light"
+      ],
+      "cost": "thấp",
+      "demo": "ExampleCafe",
+      "combos": [
+        "LightSetup"
+      ],
+      "group": "R3"
+    },
+    {
+      "name": "ContactShadow",
+      "path": "src/stage",
+      "does": "Bóng tiếp xúc dưới vật đặt trên mặt phẳng, lệch theo hướng sáng",
+      "fits": "Vật cần dính xuống mặt bàn/sàn",
+      "avoid": null,
+      "layers": [
+        "light",
+        "surface"
+      ],
+      "cost": "thấp",
+      "demo": "ExampleCafe",
+      "combos": [
+        "LightSetup",
+        "MaterialDefs"
+      ],
+      "group": "R3"
+    },
+    {
+      "name": "StudioEnv",
+      "path": "src/stage3d",
+      "does": "Môi trường phản chiếu (IBL) cho thuỷ tinh, kim loại, chất lỏng 3D",
+      "fits": "Mọi cảnh có hero prop 3D",
+      "avoid": "Cảnh không có 3D",
+      "layers": [
+        "light",
+        "surface"
+      ],
+      "cost": "thấp",
+      "demo": "ExampleHero3D",
+      "combos": [
+        "GlassShell"
+      ],
+      "group": "R3"
+    }
+  ]
+}

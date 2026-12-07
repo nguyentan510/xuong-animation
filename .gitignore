@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Render output (nặng): đưa bản final lên GitHub Releases
+films/*/out/
+**/remotion/out/
+*.mp4
+!examples/**/*.mp4
+
+# Bake sinh lại được (grain lớn)
+**/public/bake/grain-*.png
+
+# Cache, tạm, hệ điều hành
+__pycache__/
+*.pyc
+.cache/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key

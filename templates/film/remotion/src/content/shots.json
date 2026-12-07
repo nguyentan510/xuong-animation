@@ -1,0 +1,139 @@
+{
+  "film": "film-slug",
+  "version": 1,
+  "shots": [
+    {
+      "id": "SH01",
+      "lines": [
+        "01a"
+      ],
+      "visual": "Hai khối giống hệt nhau đặt cạnh nhau trên bàn",
+      "motion": "Hai khối trượt vào từ hai bên rồi dừng",
+      "keyword": "Giống mà khác?",
+      "assets": [
+        "block-a",
+        "block-b"
+      ],
+      "sfx": [
+        "whoosh-in"
+      ],
+      "sources": [],
+      "flags": [],
+      "intent": "Người xem thấy hai thứ giống hệt nhau và tò mò vì sao kết quả lại khác",
+      "layers": {
+        "space": {
+          "role": "đặt hai vật cạnh nhau, đối xứng",
+          "content": "<bối cảnh do agent thiết kế>",
+          "why": "đối xứng làm nổi điểm giống nhau trước khi lật ngược"
+        },
+        "light": {
+          "role": "tạo khối, dẫn mắt vào hai vật",
+          "content": "<thiết lập ánh sáng>",
+          "why": "hai vật cùng ánh sáng để người xem không đoán được khác biệt"
+        },
+        "typography": {
+          "role": "đặt câu hỏi",
+          "content": "chữ khoá 'Giống mà khác?'",
+          "why": "biến tò mò thành câu hỏi rõ"
+        }
+      },
+      "skipped": {
+        "character": "brief không yêu cầu nhân vật"
+      }
+    },
+    {
+      "id": "SH02",
+      "lines": [
+        "01b"
+      ],
+      "visual": "Nhãn A và B hiện trên từng khối",
+      "motion": "Nhãn bật lên nhẹ",
+      "keyword": "A và B",
+      "assets": [
+        "block-a",
+        "block-b"
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "sources": [],
+      "flags": [],
+      "intent": "<sau shot này người xem cần hiểu/cảm thấy gì>"
+    },
+    {
+      "id": "SH03",
+      "lines": [
+        "02"
+      ],
+      "visual": "Bản đồ 3 điều: nguồn gốc, thành phần, cách dùng",
+      "motion": "Ba thẻ lật lần lượt",
+      "keyword": "3 điều",
+      "assets": [],
+      "sfx": [
+        "card-flip"
+      ],
+      "sources": [],
+      "flags": [],
+      "intent": "<sau shot này người xem cần hiểu/cảm thấy gì>"
+    },
+    {
+      "id": "SH04",
+      "lines": [
+        "03a",
+        "03b"
+      ],
+      "visual": "Sơ đồ nguyên liệu → sản phẩm cho A và B",
+      "motion": "Mũi tên vẽ dần theo lời",
+      "keyword": "Từ đâu ra",
+      "assets": [
+        "block-a",
+        "block-b"
+      ],
+      "sfx": [
+        "pen-strike"
+      ],
+      "sources": [
+        "N1"
+      ],
+      "flags": [
+        "⚠ Ví dụ: cần nguồn cho bước xử lý của B"
+      ],
+      "intent": "<sau shot này người xem cần hiểu/cảm thấy gì>"
+    },
+    {
+      "id": "SH05",
+      "lines": [
+        "03c"
+      ],
+      "visual": "Hai khối ở nhiệt độ cao: một khối chảy, một khối giữ dáng",
+      "motion": "Khối A chảy dần, khối B giữ nguyên",
+      "keyword": "Phản ứng khác",
+      "assets": [
+        "block-a",
+        "block-b"
+      ],
+      "sfx": [],
+      "sources": [
+        "N2"
+      ],
+      "flags": [],
+      "intent": "<sau shot này người xem cần hiểu/cảm thấy gì>"
+    },
+    {
+      "id": "SH06",
+      "lines": [
+        "04"
+      ],
+      "visual": "Bảng chọn nhanh và nút lưu",
+      "motion": "Bảng trượt lên, nút lưu nhấp nháy một lần",
+      "keyword": "Lưu lại nhé",
+      "assets": [],
+      "sfx": [
+        "ding"
+      ],
+      "sources": [],
+      "flags": [],
+      "intent": "<sau shot này người xem cần hiểu/cảm thấy gì>"
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xuong-animation.local/schemas/shots.schema.json",
+  "title": "Shot list",
+  "description": "shots.json: danh sách shot theo thứ tự. Owner: research-script. Gate G2.",
+  "type": "object",
+  "required": [
+    "film",
+    "version",
+    "shots"
+  ],
+  "properties": {
+    "film": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "lines",
+          "intent",
+          "visual"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^SH[0-9]{2,3}$"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9]{2}[a-z]?$"
+            },
+            "minItems": 1
+          },
+          "visual": {
+            "type": "string",
+            "minLength": 3,
+            "description": "Hình chính minh hoạ đúng điều đang nói"
+          },
+          "motion": {
+            "type": "string",
+            "description": "Chuyển động thật của vật; 'none' nếu đứng yên"
+          },
+          "keyword": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Chữ khoá ≤ 4 từ"
+          },
+          "assets": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            }
+          },
+          "sfx": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^N[0-9]+$"
+            }
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ý ⚠ chưa chắc, phải rỗng trước khi qua G2"
+          },
+          "intent": {
+            "type": "string",
+            "minLength": 10,
+            "description": "Sau shot này người xem cần hiểu / cảm thấy / làm gì (codex/01_intent.md)"
+          },
+          "layers": {
+            "type": "object",
+            "description": "Các lớp agent chọn dùng cho shot. Tên lớp mở (gợi ý theo codex/), mỗi lớp ghi vai trò, nội dung và lý do.",
+            "propertyNames": {
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "role",
+                "why"
+              ],
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "description": "Lớp này làm nhiệm vụ gì trong shot"
+                },
+                "content": {
+                  "type": "string",
+                  "description": "Mô tả cụ thể nội dung lớp"
+                },
+                "why": {
+                  "type": "string",
+                  "minLength": 5,
+                  "description": "Vì sao lựa chọn này phục vụ intent"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "skipped": {
+            "type": "object",
+            "description": "Lớp cố ý không dùng và lý do",
+            "propertyNames": {
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 3
+            }
+          },
+          "cast": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            "description": "ID nhân vật xuất hiện (chỉ khi brief.characters = true)"
+          },
+          "source_line": {
+            "type": "string",
+            "description": "Dòng nguồn hiện trên màn hình (codex/03_information.md → Source line), vd. 'Nguồn: <báo>, 19/3/2015'. Rút từ nguồn [N…] của shot"
+          },
+          "tools": {
+            "type": "array",
+            "description": "Công cụ trong kho năng lực agent chọn cho shot (toolkit/capabilities.json), kèm lý do",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "why"
+              ],
+              "properties": {
+                "group": {
+                  "type": "string",
+                  "pattern": "^R[0-9]+$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "why": {
+                  "type": "string",
+                  "minLength": 5
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "cues": {
+            "type": "array",
+            "description": "Cue sheet: gắn hành động vào một từ trong lời (mốc từ words.json). Owner: scene-motion",
+            "items": {
+              "type": "object",
+              "required": [
+                "at",
+                "actor",
+                "action"
+              ],
+              "properties": {
+                "at": {
+                  "type": "string",
+                  "pattern": "^[0-9]{2}[a-z]?:.+$",
+                  "description": "<mã câu>:<từ>, vd '05b:sữa'; thêm '#2' để chỉ lần xuất hiện thứ 2 của từ"
+                },
+                "actor": {
+                  "type": "string",
+                  "description": "ID asset hoặc nhân vật thực hiện hành động"
+                },
+                "action": {
+                  "type": "string",
+                  "description": "Hành động (tên state/animation trong Asset Contract của actor)"
+                },
+                "tools": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Nhóm R1–R11 hoặc tên công cụ"
+                },
+                "sfx": {
+                  "type": "string",
+                  "description": "Tên file SFX gắn cùng mốc (public/audio/sfx)"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

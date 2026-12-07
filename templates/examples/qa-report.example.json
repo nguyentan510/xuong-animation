@@ -1,0 +1,57 @@
+{
+  "film": "film-slug",
+  "report": 1,
+  "scope": "opening-scene",
+  "created_at": "2026-12-06T00:00:00+07:00",
+  "checks": {
+    "validate": "pass",
+    "tsc": "pass",
+    "eslint": "pass",
+    "contact_sheet": "fail",
+    "peak_db": -1.8,
+    "duration_s": 9.4
+  },
+  "issues": [
+    {
+      "id": "QA-001",
+      "shot": "SH02",
+      "time_s": 6.2,
+      "category": "text",
+      "severity": "major",
+      "owner": "scene-motion",
+      "description": "Nhãn B chồng lên chữ khoá 'A và B' trong 0,4 s khi bay vào",
+      "status": "open"
+    },
+    {
+      "id": "QA-002",
+      "shot": "SH01",
+      "time_s": 1.0,
+      "category": "audio",
+      "severity": "minor",
+      "owner": "sound-post",
+      "description": "Whoosh trùng đúng chữ 'giống nhau' của lời",
+      "status": "open"
+    }
+  ],
+  "verdict": "fail",
+  "rubric": [
+    {
+      "shot": "SH01",
+      "layer": "space",
+      "score": 3,
+      "note": "Mắt đi thẳng vào chủ thể, chiều sâu giúp hiểu bối cảnh"
+    },
+    {
+      "shot": "SH01",
+      "layer": "light",
+      "score": 1,
+      "note": "Ánh sáng đều, không dẫn mắt; intent cần nhấn vật chính"
+    },
+    {
+      "shot": "SH02",
+      "layer": "typography",
+      "score": 2,
+      "note": "Chữ đúng ý nhưng xuất hiện trễ hơn lời 0,5 s"
+    }
+  ]
+}
