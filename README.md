@@ -4,6 +4,7 @@
 
 **Xưởng Phim Hoạt Hình AI** · bộ khung để một đội agent làm phim giải thích ngắn bằng code
 
+![License](https://img.shields.io/badge/license-MIT-lightgrey)
 ![Format](https://img.shields.io/badge/format-9%3A16%20·%201080p-black)
 ![Stack](https://img.shields.io/badge/stack-Remotion%20·%20TypeScript%20·%20Python-blue)
 ![Toolkit](https://img.shields.io/badge/toolkit-v2.1.0-green)
@@ -119,4 +120,4 @@ Copy khuôn trong [`domains/README.md`](domains/README.md) vào `domains/<slug>/
 
 ## Giấy phép
 
-Chưa chọn giấy phép; mặc định mọi quyền được bảo lưu cho tới khi có file `LICENSE`.
+[MIT](LICENSE) © 2026 Nguyễn Tân
