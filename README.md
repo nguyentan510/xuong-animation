@@ -1,26 +1,55 @@
-# XUONG ANIMATION (Xưởng Phim Hoạt Hình AI)
+<div align="center">
 
-Bộ khung lõi (core framework) để một đội agent làm phim giải thích ngắn cho **nhiều lĩnh vực**. Khung dạy agent **ý nghĩa và nhiệm vụ của từng lớp** trong phim; nội dung và hình ảnh đến từ input (brief, domain pack) và khả năng sáng tạo của agent, không đến từ mẫu cứng.
+# XUONG ANIMATION
 
-Quy ước ngôn ngữ: thuật ngữ kỹ thuật, tên vai, tên file, tên trường JSON viết tiếng Anh; mô tả viết tiếng Việt (`core/03_glossary.md`).
+**Xưởng Phim Hoạt Hình AI** · bộ khung để một đội agent làm phim giải thích ngắn bằng code
 
-## 4 tầng
+![Format](https://img.shields.io/badge/format-9%3A16%20·%201080p-black)
+![Stack](https://img.shields.io/badge/stack-Remotion%20·%20TypeScript%20·%20Python-blue)
+![Toolkit](https://img.shields.io/badge/toolkit-v2.1.0-green)
+![Domains](https://img.shields.io/badge/domain%20packs-4-orange)
+![Films](https://img.shields.io/badge/films-2%20đã%20duyệt%20G6-purple)
+
+</div>
+
+---
+
+## Giới thiệu
+
+Khung lõi (core framework) dạy agent **ý nghĩa và nhiệm vụ của từng lớp** trong một bộ phim. Nội dung và hình ảnh đến từ input (brief, domain pack) và khả năng sáng tạo của agent, không đến từ mẫu cứng. Dùng được cho nhiều lĩnh vực: ẩm thực, tài chính cá nhân, hạ tầng & địa lý, văn hoá & di sản.
+
+> Quy ước ngôn ngữ: thuật ngữ kỹ thuật, tên vai, tên file, tên trường JSON viết tiếng Anh; mô tả viết tiếng Việt (xem [`core/03_glossary.md`](core/03_glossary.md)).
+
+## Kiến trúc 4 tầng
+
+```
+┌──────────────────────────────────────────────┐
+│  Domain packs   sự thật + giới hạn lĩnh vực  │
+├──────────────────────────────────────────────┤
+│  Layer Codex    12 lớp: cách nghĩ, không đáp án │
+├──────────────────────────────────────────────┤
+│  Core           workflow 6 gate, agent, schema, QA │
+├──────────────────────────────────────────────┤
+│  Toolkit        Remotion template + công cụ  │
+└──────────────────────────────────────────────┘
+```
 
 | Tầng | Thư mục | Nội dung |
 | --- | --- | --- |
-| Core | `core/` | Kiến trúc, workflow 6 gate, thuật ngữ, roadmap, checklist kỹ thuật, rubric QA, spec 7 vai (`core/agents/`), JSON Schema (`core/schemas/`) |
-| Layer Codex | `codex/` | 12 trang lớp: intent, narrative, information, space, light, surface, atmosphere, motion-camera, typography, sound, rhythm, character. Đọc `codex/00_how-to-use.md` trước |
-| Domain packs | `domains/` | Gói lĩnh vực: `food`, `personal-finance`, `infrastructure-geography`. Tạo gói mới từ `domains/README.md` |
-| Toolkit | `toolkit/` | `remotion-template/` (kit hình bám lời, `stage`, `library`, `character`, công cụ giọng/nhạc/soát lỗi), `tech-stack.md` |
+| **Core** | [`core/`](core) | Kiến trúc, workflow 6 gate, thuật ngữ, roadmap, checklist kỹ thuật, rubric QA, spec các vai ([`core/agents/`](core/agents)), JSON Schema ([`core/schemas/`](core/schemas)), scorecard |
+| **Layer Codex** | [`codex/`](codex) | 12 trang lớp: intent, narrative, information, space, light, surface, atmosphere, motion-camera, typography, sound, rhythm, character. Đọc [`codex/00_how-to-use.md`](codex/00_how-to-use.md) trước |
+| **Domain packs** | [`domains/`](domains) | `food`, `personal-finance`, `infrastructure-geography`, `culture-heritage`. Tạo gói mới từ [`domains/README.md`](domains/README.md) |
+| **Toolkit** | [`toolkit/`](toolkit) | [`remotion-template/`](toolkit/remotion-template) (kit hình bám lời, `stage`, `library`, `character`, công cụ giọng/nhạc/soát lỗi), kho năng lực R1–R11, golden frame, [`tech-stack.md`](toolkit/tech-stack.md) |
 
-Khác: `series/` (series bible, `core/09_series.md`), `core/08_reference-study.md` (học từ phim tham khảo), `templates/film/` (thư mục mẫu cho phim mới), `tools/validate.py` (kiểm data contract), `examples/` (minh hoạ, không phải quy ước), `films/` (phim thật).
+## Bản đồ thư mục
 
-## Quy ước đặt tên
-
-- Tên thương hiệu: **XUONG ANIMATION** (Xưởng Phim Hoạt Hình AI). Slug repo/package: `xuong-animation`.
-- Thư mục và file: chữ thường, ASCII, kebab-case; tài liệu có thứ tự dùng `NN_ten.md`. Nội dung tiếng Việt có dấu.
-- Slug phim: `films/<chu-de-khong-dau>/`. Render final không commit (xem `.gitignore`), đưa lên GitHub Releases.
-- Ảnh golden đặt tên theo composition (kebab-case) + `-f<frame>`.
+| Thư mục | Vai trò |
+| --- | --- |
+| [`tools/`](tools) | Công cụ dòng lệnh: `validate.py`, `studio_check.py`, `score.py`, `golden_frames.py`, `build_capabilities.py`, `check_frames.py`, `asset3d.py` |
+| [`templates/`](templates) | Khuôn phim mới (`templates/film`) và series bible |
+| [`series/`](series) | Series bible, xem [`core/09_series.md`](core/09_series.md) |
+| [`examples/`](examples) | Minh hoạ kỹ thuật, không phải quy ước |
+| [`films/`](films) | Phim thật: `van-hoa-ca-phe-sai-gon`, `vi-sao-banh-xop-hay-dac` |
 
 ## Nguyên tắc
 
@@ -29,10 +58,14 @@ Khác: `series/` (series bible, `core/09_series.md`), `core/08_reference-study.m
 3. **Codex dạy cách nghĩ, không cho đáp án.** Ví dụ trong Codex, preset trong toolkit và `examples/` chỉ để hiểu, không sao chép.
 4. **Domain pack giữ sự thật và giới hạn** của lĩnh vực (nguồn tin cậy, điều không được nói).
 5. **Nhân vật là tuỳ chọn**, chỉ khi brief yêu cầu (`characters: true`).
-6. **Pattern là lựa chọn có lý do.** Mục Patterns trong Codex ghi cách làm hiệu quả kèm khi hợp và khi không hợp; học từ phim tham khảo qua reference study, không sao chép signature.
+6. **Pattern là lựa chọn có lý do.** Ghi khi hợp và khi không hợp; học từ phim tham khảo qua reference study, không sao chép signature.
 7. **QA chấm mức phục vụ intent** (rubric 0–3), không chấm số lớp.
 
-## Bắt đầu một phim mới
+## Bắt đầu
+
+**Yêu cầu:** Node.js + npm, Python 3. Cài thêm gói giọng/nhạc theo [`toolkit/remotion-template/README.md`](toolkit/remotion-template/README.md).
+
+### Làm phim mới
 
 ```bash
 cp -r templates/film films/<film-slug>
@@ -40,14 +73,50 @@ cp -r templates/film films/<film-slug>
 python3 tools/validate.py films/<film-slug>
 ```
 
-Code Remotion: copy `toolkit/remotion-template/` vào `films/<film-slug>/remotion/` (trừ `src/content/`, đã có trong template phim), rồi `npm install`. Xem `toolkit/remotion-template/README.md`.
+Code Remotion: copy `toolkit/remotion-template/` vào `films/<film-slug>/remotion/` (trừ `src/content/`, đã có trong template phim), rồi:
 
-## Thêm lĩnh vực mới
+```bash
+cd films/<film-slug>/remotion
+npm install
+npx remotion studio
+```
 
-Copy khuôn trong `domains/README.md` vào `domains/<slug>/README.md`, điền phạm vi, nguồn tin cậy, giới hạn, khán giả, từ vựng hình, bẫy hay gặp. Ghi `domain: "<slug>"` trong brief.
+### Kiểm tra hệ thống
 
-## Liên quan
+```bash
+python3 tools/build_capabilities.py --check     # kho năng lực
+python3 tools/validate.py films/<film-slug>      # data contract
+python3 tools/studio_check.py films/<film-slug>  # một lệnh kiểm
+```
 
-- Skill `video-giai-thich-bang-code` vẫn là cẩm nang kỹ thuật dựng phim.
-- Claude Doc "Kiểm định mô hình 5 agent – XUONG ANIMATION" và bản đề xuất bộ khung 4 tầng.
-- Hạng mục chi phí nằm ngoài phạm vi dự án.
+### Thêm lĩnh vực mới
+
+Copy khuôn trong [`domains/README.md`](domains/README.md) vào `domains/<slug>/README.md`, điền phạm vi, nguồn tin cậy, giới hạn, khán giả, từ vựng hình, bẫy hay gặp. Ghi `domain: "<slug>"` trong brief.
+
+## Quy ước đặt tên
+
+| Đối tượng | Quy ước |
+| --- | --- |
+| Thương hiệu | **XUONG ANIMATION** (Xưởng Phim Hoạt Hình AI) |
+| Repo / package | `xuong-animation`, `xuong-animation-remotion-template` |
+| Thư mục, file | chữ thường, ASCII, kebab-case; tài liệu có thứ tự: `NN_ten.md` |
+| Slug phim | `films/<chu-de-khong-dau>/` |
+| Golden frame | tên composition kebab-case + `-f<frame>` |
+| Nội dung | tiếng Việt có dấu |
+| Render final | không commit (xem `.gitignore`), đưa lên GitHub Releases |
+
+## Tài liệu chính
+
+| Đọc | Để |
+| --- | --- |
+| [`core/01_architecture.md`](core/01_architecture.md) | Hiểu kiến trúc |
+| [`core/02_workflow.md`](core/02_workflow.md) | Quy trình 6 gate |
+| [`core/07_qa-rubric.md`](core/07_qa-rubric.md) | Cách QA chấm điểm |
+| [`core/10_capability-and-cues.md`](core/10_capability-and-cues.md) | Kho năng lực và cue sheet |
+| [`core/11_3d-asset-pipeline.md`](core/11_3d-asset-pipeline.md) | Quy trình asset 3D |
+| [`core/04_roadmap.md`](core/04_roadmap.md) | Lộ trình |
+| [`toolkit/CHANGELOG.md`](toolkit/CHANGELOG.md) | Lịch sử thay đổi toolkit |
+
+## Giấy phép
+
+Chưa chọn giấy phép; mặc định mọi quyền được bảo lưu cho tới khi có file `LICENSE`.
